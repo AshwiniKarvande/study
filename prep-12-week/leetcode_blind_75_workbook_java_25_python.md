@@ -1,14 +1,15 @@
 # V13 (Addendum) · LeetCode Blind 75 Workbook (Java 25 LTS & Python 3.12+)
 
 > **Java 25 LTS Coding-Round Quick Reference (OpenJDK 25 on LeetCode & CoderPad)**
-> - **`import module java.base;` (JEP 511, Final in JDK 25):** In CoderPad / blank-file IDE interviews, 1 line imports `java.util.*`, `java.util.stream.*`, `java.util.concurrent.*`, `java.math.*`, and `java.time.*`!
-> - **Unnamed Variables & Patterns `_` (JEP 456, Final in JDK 22+):** Cleanly discard unused lambda keys (`map.computeIfAbsent(k, _ -> new ArrayList<>())`), loop variables (`for (var _ : range)`), and deconstructed record components (`case State(int node, _)`).
-> - **Stream Gatherers `Stream.gather(...)` (JEP 485, Final in JDK 24+):** Built-in `Gatherers.windowSliding(k)`, `Gatherers.windowFixed(k)`, `Gatherers.scan(...)`, and `Gatherers.fold(...)` express sliding windows and prefix scans declaratively (shown in alternatives below; use primitive loops when beating tight array benchmarks).
-> - **Flexible Constructor Bodies (JEP 513, Final in JDK 25):** Validate or normalize arguments *before* calling `this(...)` or `super(...)` inside custom data-structure constructors (`Trie`, `WordDictionary`, `MedianFinder`).
-> - **`SequencedCollection` APIs (JDK 21–25):** Always prefer `.getFirst()`, `.getLast()`, `.addFirst()`, `.addLast()`, `.removeFirst()`, `.removeLast()` over verbose `list.get(list.size() - 1)`.
+>
+> * **`import module java.base;` (JEP 511, Final in JDK 25):** In CoderPad / blank-file IDE interviews, 1 line imports `java.util.*`, `java.util.stream.*`, `java.util.concurrent.*`, `java.math.*`, and `java.time.*`!
+> * **Unnamed Variables & Patterns `_` (JEP 456, Final in JDK 22+):** Cleanly discard unused lambda keys (`map.computeIfAbsent(k, _ -> new ArrayList<>())`), loop variables (`for (var _ : range)`), and deconstructed record components (`case State(int node, _)`).
+> * **Stream Gatherers `Stream.gather(...)` (JEP 485, Final in JDK 24+):** Built-in `Gatherers.windowSliding(k)`, `Gatherers.windowFixed(k)`, `Gatherers.scan(...)`, and `Gatherers.fold(...)` express sliding windows and prefix scans declaratively.
+> * **Flexible Constructor Bodies (JEP 513, Final in JDK 25):** Validate or normalize arguments *before* calling `this(...)` or `super(...)` inside custom data-structure constructors (`Trie`, `WordDictionary`, `MedianFinder`).
+> * **`SequencedCollection` APIs (JDK 21–25):** Prefer `.getFirst()`, `.getLast()`, `.addFirst()`, `.addLast()`, `.removeFirst()`, `.removeLast()`.
 
 | Section | Category | Problems | Rating | Status |
-| ----- | ----- | ----- | ----- | ----- |
+|---|---|---|---|---|
 | [**B01**](#b01) | Arrays & Hashing | `B75.01` – `B75.09` (9) | ★★★ Must have | Ready (Java 25) |
 | [**B02**](#b02) | Two Pointers | `B75.10` – `B75.12` (3) | ★★★ Must have | Ready (Java 25) |
 | [**B03**](#b03) | Sliding Window | `B75.13` – `B75.16` (4) | ★★★ Must have | Ready (Java 25) |
@@ -29,25 +30,24 @@
 
 <a id="b75-01"></a>
 
-#### B75.01 · ★★★ · Two Sum (LC 1)
+#### B75.01 · ★★★ · Two Sum (LC 1) — [LeetCode](https://leetcode.com/problems/two-sum/)
 
+> **Problem description:** Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`. Assume each input has exactly one solution and you may not use the same element twice.
+>
 > **SHORT ANSWER**
 >
-> **Single-pass Hash Map (`value -> index`) in** $O(N)$ **time and** $O(N)$ **space:** pre-size via `HashMap.newHashMap(nums.length)` (avoids `0.75` load-factor rehashing!) and check if `target - nums[i]` is already in `seen` before inserting `nums[i] -> i`.
->
-> * *Alternative 1 (Brute Force):* Check all pairs in $O(N^2)$ time, $O(1)$ space.
-> * *Alternative 2 (Sort + Two Pointers):* Sort `record IndexedVal(int val, int idx)` pairs in $O(N \log N)$ time, $O(N)$ space, and squeeze pointers inward.
+> Single-pass Hash Map (`value -> index`) in $O(N)$ time and $O(N)$ space: pre-size via `HashMap.newHashMap(nums.length)` and check `target - nums[i]` before inserting `nums[i]`.
 
 **DETAILED ANSWER**
 
-Checking the complement *before* putting `nums[i]` into the map cleanly handles duplicate elements like `nums = [3, 3], target = 6` without overwriting index `0` before finding the pair.
+Checking the complement before inserting handles duplicate values like `[3, 3]` cleanly. Alternatives: brute force $O(N^2)$ time / $O(1)$ space; sort + two pointers $O(N \log N)$ time / $O(N)$ space.
 
 ```java
 // Java 25 LTS
 public int[] twoSum(int[] nums, int target) {
     var seen = HashMap.<Integer, Integer>newHashMap(nums.length);
     for (int i = 0; i < nums.length; i++) {
-        Integer prevIdx = seen.get(target - nums[i]); // Single hash probe (avoids containsKey + get double lookup!)
+        Integer prevIdx = seen.get(target - nums[i]);
         if (prevIdx != null) return new int[]{prevIdx, i};
         seen.put(nums[i], i);
     }
@@ -66,17 +66,15 @@ def two_sum(nums: list[int], target: int) -> list[int]:
     raise ValueError("No solution")
 ```
 
----
-
 <a id="b75-02"></a>
 
-#### B75.02 · ★★★ · Contains Duplicate (LC 217)
+#### B75.02 · ★★★ · Contains Duplicate (LC 217) — [LeetCode](https://leetcode.com/problems/contains-duplicate/)
 
+> **Problem description:** Given an integer array `nums`, return `true` if any value appears at least twice in the array, and return `false` if every element is distinct.
+>
 > **SHORT ANSWER**
 >
-> **Hash Set early-exit insertion in** $O(N)$ **time and** $O(N)$ **space:** return `true` the instant `seen.add(x)` returns `false` (or compare `len(set(nums)) < len(nums)` in Python C-speed!).
->
-> * *Alternative (In-Place Sort + Java 25 `Gatherers.windowSliding(2)`):* `Arrays.sort(nums)` and scan adjacent `nums[i] == nums[i-1]` in $O(N \log N)$ time, $O(1)$ extra space when memory is constrained (or on `Stream<T>`, `.sorted().gather(Gatherers.windowSliding(2)).anyMatch(w -> Objects.equals(w.getFirst(), w.getLast()))`).
+> Hash Set early-exit insertion in $O(N)$ time and $O(N)$ space. Alternative: sort in place ($O(N \log N)$ time, $O(1)$ extra space) or check adjacent stream windows via `Gatherers.windowSliding(2)`.
 
 **DETAILED ANSWER**
 
@@ -96,18 +94,15 @@ def contains_duplicate(nums: list[int]) -> bool:
     return len(set(nums)) < len(nums)
 ```
 
----
-
 <a id="b75-03"></a>
 
-#### B75.03 · ★★★ · Valid Anagram (LC 242)
+#### B75.03 · ★★★ · Valid Anagram (LC 242) — [LeetCode](https://leetcode.com/problems/valid-anagram/)
 
+> **Problem description:** Given two strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `false` otherwise.
+>
 > **SHORT ANSWER**
 >
-> **Fixed 26-bucket frequency counter in** $O(N)$ **time and** $O(1)$ **space:** verify `s.length() == t.length()`, increment `count[s[i] - 'a']++`, decrement `count[t[i] - 'a']--`, and verify all counts end at `0`.
->
-> * *Alternative 1 (Unicode Follow-up):* Use `HashMap<Integer, Integer>` over `s.codePoints()` (Java 25) or `collections.Counter(s) == Counter(t)` (Python) in $O(N)$ time, $O(U)$ space.
-> * *Alternative 2 (Sorting):* Sort char arrays and compare via `Arrays.equals` in $O(N \log N)$ time.
+> Fixed 26-bucket frequency counter in $O(N)$ time and $O(1)$ space for lowercase ASCII. Alternatives: `codePoints()` map for Unicode or sorting ($O(N \log N)$).
 
 **DETAILED ANSWER**
 
@@ -132,24 +127,20 @@ def is_anagram(s: str, t: str) -> bool:
     return len(s) == len(t) and Counter(s) == Counter(t)
 ```
 
----
-
 <a id="b75-04"></a>
 
-#### B75.04 · ★★★ · Group Anagrams (LC 49)
+#### B75.04 · ★★★ · Group Anagrams (LC 49) — [LeetCode](https://leetcode.com/problems/group-anagrams/)
 
+> **Problem description:** Given an array of strings `strs`, group the anagrams together. You can return the answer in any order.
+>
 > **SHORT ANSWER**
 >
-> **Group into a Hash Map keyed by canonical 26-Char Frequency Key in** $O(N \cdot L)$ **time and** $O(N \cdot L)$ **space:** pack frequency counts into a `char[26]` wrapped as `new String(freq)` and group with Java 25's unnamed lambda variable `computeIfAbsent(key, _ -> new ArrayList<>())`!
->
-> * *Alternative (Sorted-Char Key):* `char[] ca = s.toCharArray(); Arrays.sort(ca);` — $O(N \cdot L \log L)$ time, great when word length $L \le 10$.
+> Group by canonical frequency signature in $O(N \cdot L)$ time and $O(N \cdot L)$ space using Java 25 unnamed lambda parameter `_` in `computeIfAbsent`. Alternative: sort each string's characters ($O(N \cdot L \log L)$).
 
 **DETAILED ANSWER**
 
-In Java, raw `int[]` / `char[]` arrays use reference-identity `Object.hashCode()`, so converting `char[26]` into an immutable `String` creates a compact value-hashed map key in $O(26) = O(1)$.
-
 ```java
-// Java 25 LTS (uses JEP 456 unnamed '_' lambda parameter)
+// Java 25 LTS
 public List<List<String>> groupAnagrams(String[] strs) {
     var groups = new HashMap<String, List<String>>();
     for (String s : strs) {
@@ -174,18 +165,15 @@ def group_anagrams(strs: list[str]) -> list[list[str]]:
     return list(groups.values())
 ```
 
----
-
 <a id="b75-05"></a>
 
-#### B75.05 · ★★★ · Top K Frequent Elements (LC 347)
+#### B75.05 · ★★★ · Top K Frequent Elements (LC 347) — [LeetCode](https://leetcode.com/problems/top-k-frequent-elements/)
 
+> **Problem description:** Given an integer array `nums` and an integer `k`, return the `k` most frequent elements. You may return the answer in any order.
+>
 > **SHORT ANSWER**
 >
-> **Bucket Sort by Frequency in strict** $O(N)$ **time and** $O(N)$ **space:** since any element's frequency lies in `[1 .. N]`, place each number into `buckets[freq]` and sweep `freq = N` downwards until $K$ elements are collected!
->
-> * *Alternative 1 (Size-*$K$ *Min-Heap):* $O(N \log K)$ time, $O(U)$ space — better for unbounded streaming data.
-> * *Alternative 2 (3-Way Quickselect):* $O(N)$ average time, $O(U)$ space.
+> Bucket sort by frequency in $O(N)$ time and $O(N)$ space. Alternatives: min-heap of size $k$ ($O(N \log K)$, better for streams) or quickselect ($O(N)$ average).
 
 **DETAILED ANSWER**
 
@@ -233,17 +221,15 @@ def top_k_frequent(nums: list[int], k: int) -> list[int]:
     return res
 ```
 
----
-
 <a id="b75-06"></a>
 
-#### B75.06 · ★★★ · Product of Array Except Self (LC 238)
+#### B75.06 · ★★★ · Product of Array Except Self (LC 238) — [LeetCode](https://leetcode.com/problems/product-of-array-except-self/)
 
+> **Problem description:** Given an integer array `nums`, return an array `answer` such that `answer[i]` is equal to the product of all the elements of `nums` except `nums[i]`, without using division and in $O(N)$ time.
+>
 > **SHORT ANSWER**
 >
-> **Two-Pass Prefix & Suffix Running Product in** $O(N)$ **time and** $O(1)$ **auxiliary space WITHOUT division:** Pass 1 fills `out[i]` with prefix product `nums[0 .. i-1]`; Pass 2 multiplies `out[i] *= suffix` right-to-left!
->
-> * *Java 25 Declarative Stream Note:* On boxed streams, `Gatherers.scan(() -> 1, (a, b) -> a * b)` computes running prefix products lazily, though primitive `int[]` in-place passes avoid all boxing allocations.
+> Two-pass prefix and suffix running products in $O(N)$ time and $O(1)$ auxiliary space.
 
 **DETAILED ANSWER**
 
@@ -281,15 +267,15 @@ def product_except_self(nums: list[int]) -> list[int]:
     return out
 ```
 
----
-
 <a id="b75-07"></a>
 
-#### B75.07 · ★★ · Encode and Decode Strings (LC 271)
+#### B75.07 · ★★ · Encode and Decode Strings (LC 271) — [LeetCode](https://leetcode.com/problems/encode-and-decode-strings/)
 
+> **Problem description:** Design an algorithm to encode a list of strings to a single string and decode that string back to the original list of strings.
+>
 > **SHORT ANSWER**
 >
-> **Length-Prefixed Framing (`"<len>#<payload>"`, e.g., `"4#lint4#code"`) in** $O(C)$ **time and space:** zero-allocation `Integer.parseInt(s, i, hash, 10)` parses the exact length $L$ up to `#`, then slices `[hash + 1 .. hash + 1 + L]` verbatim—100% immune to `#`, digits, newlines, or `""` inside payloads!
+> Length-prefixed framing (`"<len>#<payload>"`) in $O(C)$ time and space, avoiding delimiter collisions.
 
 **DETAILED ANSWER**
 
@@ -331,15 +317,15 @@ class Codec:
         return out
 ```
 
----
-
 <a id="b75-08"></a>
 
-#### B75.08 · ★★★ · Longest Consecutive Sequence (LC 128)
+#### B75.08 · ★★★ · Longest Consecutive Sequence (LC 128) — [LeetCode](https://leetcode.com/problems/longest-consecutive-sequence/)
 
+> **Problem description:** Given an unsorted array of integers `nums`, return the length of the longest consecutive elements sequence in $O(N)$ time.
+>
 > **SHORT ANSWER**
 >
-> **Hash Set Sequence-Start Detection in strict** $O(N)$ **time and** $O(N)$ **space:** load numbers into `HashSet`, **iterate over the deduplicated `Set` (NEVER the raw `nums` array!)**, and only count `x, x+1...` when `!set.contains(x - 1)`!
+> Hash Set sequence-start detection (`!set.contains(x - 1)`), iterating over the set to avoid duplicate-start $O(N^2)$ work.
 
 **DETAILED ANSWER**
 
@@ -350,7 +336,7 @@ public int longestConsecutive(int[] nums) {
     for (int x : nums) set.add(x);
 
     int best = 0;
-    for (int x : set) { // Iterating 'set' prevents O(N^2) TLE on duplicate start elements!
+    for (int x : set) {
         if (!set.contains(x - 1)) {
             int curr = x;
             while (set.contains(curr + 1)) curr++;
@@ -374,15 +360,15 @@ def longest_consecutive(nums: list[int]) -> int:
     return best
 ```
 
----
-
 <a id="b75-09"></a>
 
-#### B75.09 · ★★ · Valid Sudoku (LC 36)
+#### B75.09 · ★★ · Valid Sudoku (LC 36) — [LeetCode](https://leetcode.com/problems/valid-sudoku/)
 
+> **Problem description:** Determine if a `9 x 9` Sudoku board is valid according to row, column, and `3 x 3` sub-box rules (filled cells only need no duplicates).
+>
 > **SHORT ANSWER**
 >
-> **9-Bit Integer Bitmasks (`int[9] rows, cols, boxes`) in 1 single pass —** $O(1)$ **(`81` steps) time and** $O(1)$ **(`108` bytes) space:** check `((rows[r] | cols[c] | boxes[b]) & bit) != 0` with zero `HashSet` allocations!
+> 9-bit integer bitmasks for rows, columns, and boxes in one pass ($O(1)$ time and space).
 
 **DETAILED ANSWER**
 
@@ -426,11 +412,13 @@ def is_valid_sudoku(board: list[list[str]]) -> bool:
 
 <a id="b75-10"></a>
 
-#### B75.10 · ★★★ · Valid Palindrome (LC 125)
+#### B75.10 · ★★★ · Valid Palindrome (LC 125) — [LeetCode](https://leetcode.com/problems/valid-palindrome/)
 
+> **Problem description:** After converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, return `true` if `s` reads the same forward and backward.
+>
 > **SHORT ANSWER**
 >
-> **In-Place Two-Pointer Squeeze (`l = 0, r = n - 1`) skipping non-alphanumerics in** $O(N)$ **time and** $O(1)$ **space.**
+> Two-pointer inward scan skipping non-alphanumeric characters in $O(N)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -463,15 +451,15 @@ def is_palindrome(s: str) -> bool:
     return True
 ```
 
----
-
 <a id="b75-11"></a>
 
-#### B75.11 · ★★★ · 3Sum (LC 15)
+#### B75.11 · ★★★ · 3Sum (LC 15) — [LeetCode](https://leetcode.com/problems/3sum/)
 
+> **Problem description:** Given an integer array `nums`, return all unique triplets `[nums[i], nums[j], nums[k]]` such that `i != j`, `i != k`, `j != k`, and `nums[i] + nums[j] + nums[k] == 0`.
+>
 > **SHORT ANSWER**
 >
-> **Sort (`O(N \log N)`) + Fix `nums[i]` + Two-Pointer Squeeze (`l = i + 1, r = n - 1`) in** $O(N^2)$ **time and** $O(1)$ **extra space:** break early once `nums[i] > 0`, skip duplicate `i` and duplicate `l` values, and return immutable `List.of(...)` triples!
+> Sort + fix anchor + two-pointer sweep in $O(N^2)$ time, skipping duplicates at every level.
 
 **DETAILED ANSWER**
 
@@ -521,15 +509,15 @@ def three_sum(nums: list[int]) -> list[list[int]]:
     return res
 ```
 
----
-
 <a id="b75-12"></a>
 
-#### B75.12 · ★★★ · Container With Most Water (LC 11)
+#### B75.12 · ★★★ · Container With Most Water (LC 11) — [LeetCode](https://leetcode.com/problems/container-with-most-water/)
 
+> **Problem description:** Given an integer array `height` of length `n`, find two lines that together with the x-axis form a container holding the maximum amount of water.
+>
 > **SHORT ANSWER**
 >
-> **Greedy Two-Pointer Inward Squeeze in** $O(N)$ **time and** $O(1)$ **space:** always advance whichever side has the shorter height (`h = min(height[l], height[r])`), fast-skipping any adjacent bars `<= h`!
+> Greedy two-pointer squeeze moving the shorter wall inward in $O(N)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -568,13 +556,13 @@ def max_area(height: list[int]) -> int:
 
 <a id="b75-13"></a>
 
-#### B75.13 · ★★★ · Best Time to Buy and Sell Stock (LC 121)
+#### B75.13 · ★★★ · Best Time to Buy and Sell Stock (LC 121) — [LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
 
+> **Problem description:** Given an array `prices` where `prices[i]` is the price of a given stock on the `i`-th day, maximize profit by choosing a single day to buy and a future day to sell (or return `0`).
+>
 > **SHORT ANSWER**
 >
-> **Track Running Minimum Buy Price (`minBuy`) in 1 pass —** $O(N)$ **time,** $O(1)$ **space.**
->
-> * *Java 25 Functional `Gatherers.fold` Note:* Expressible on object streams using `record Acc(int minBuy, int maxProfit)` via `Gatherers.fold(...)`, while the primitive `for` loop executes in registers at zero GC cost.
+> Track running minimum buy price in one pass ($O(N)$ time, $O(1)$ space).
 
 **DETAILED ANSWER**
 
@@ -601,15 +589,15 @@ def max_profit(prices: list[int]) -> int:
     return int(best)
 ```
 
----
-
 <a id="b75-14"></a>
 
-#### B75.14 · ★★★ · Longest Substring Without Repeating Characters (LC 3)
+#### B75.14 · ★★★ · Longest Substring Without Repeating Characters (LC 3) — [LeetCode](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
 
+> **Problem description:** Given a string `s`, find the length of the longest substring without duplicate characters.
+>
 > **SHORT ANSWER**
 >
-> **Jump-Left Sliding Window with Last-Seen Index Table (`int[128]` for ASCII) in** $O(N)$ **time and** $O(1)$ **space:** whenever `lastIdx[ch] >= left`, jump `left = lastIdx[ch] + 1` in $O(1)$!
+> Sliding window with last-seen index array (`int[128]`), jumping `left` past duplicates in $O(N)$ time.
 
 **DETAILED ANSWER**
 
@@ -641,15 +629,15 @@ def length_of_longest_substring(s: str) -> int:
     return best
 ```
 
----
-
 <a id="b75-15"></a>
 
-#### B75.15 · ★★★ · Longest Repeating Character Replacement (LC 424)
+#### B75.15 · ★★★ · Longest Repeating Character Replacement (LC 424) — [LeetCode](https://leetcode.com/problems/longest-repeating-character-replacement/)
 
+> **Problem description:** Given a string `s` and an integer `k`, you can choose any character and change it to any other uppercase English character at most `k` times. Return the length of the longest substring containing the same letter.
+>
 > **SHORT ANSWER**
 >
-> **Non-Shrinking Sliding Window tracking monotonic `maxFreq` in** $O(N)$ **time and** $O(1)$ **(`int[26]`) space:** shift `left++` by 1 whenever `(windowLen - maxFreq) > k`; final `s.length() - left` is the maximum valid window!
+> Sliding window tracking `maxFreq`; shrink left when `(windowLen - maxFreq) > k` in $O(N)$ time.
 
 **DETAILED ANSWER**
 
@@ -683,15 +671,15 @@ def character_replacement(s: str, k: int) -> int:
     return len(s) - left
 ```
 
----
-
 <a id="b75-16"></a>
 
-#### B75.16 · ★★★ · Minimum Window Substring (LC 76)
+#### B75.16 · ★★★ · Minimum Window Substring (LC 76) — [LeetCode](https://leetcode.com/problems/minimum-window-substring/)
 
+> **Problem description:** Given two strings `s` and `t`, return the minimum window substring of `s` such that every character in `t` (including duplicates) is included in the window, or `""` if none exists.
+>
 > **SHORT ANSWER**
 >
-> **Expand-and-Contract Sliding Window with `missing` Character Deficit Counter in** $O(|S| + |T|)$ **time and** $O(1)$ **(`int[128]`) space.**
+> Expand/contract window with a `missing` deficit counter in $O(|S| + |T|)$ time.
 
 **DETAILED ANSWER**
 
@@ -749,11 +737,13 @@ def min_window(s: str, t: str) -> str:
 
 <a id="b75-17"></a>
 
-#### B75.17 · ★★★ · Valid Parentheses (LC 20)
+#### B75.17 · ★★★ · Valid Parentheses (LC 20) — [LeetCode](https://leetcode.com/problems/valid-parentheses/)
 
+> **Problem description:** Given a string `s` containing just `'('`, `')'`, `'{'`, `'}'`, `'['`, and `']'`, determine if the input string is valid (properly opened, closed, and nested).
+>
 > **SHORT ANSWER**
 >
-> **Push expected closing brackets onto an `ArrayDeque` using Java `switch` expressions in** $O(N)$ **time and** $O(N)$ **space.**
+> Push expected closing brackets on an `ArrayDeque` using `switch` expressions in $O(N)$ time.
 
 **DETAILED ANSWER**
 
@@ -790,15 +780,15 @@ def is_valid(s: str) -> bool:
     return not stack
 ```
 
----
-
 <a id="b75-18"></a>
 
-#### B75.18 · ★★★ · Find Minimum in Rotated Sorted Array (LC 153)
+#### B75.18 · ★★★ · Find Minimum in Rotated Sorted Array (LC 153) — [LeetCode](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/)
 
+> **Problem description:** Given a sorted rotated array `nums` of unique elements, return the minimum element in $O(\log N)$ time.
+>
 > **SHORT ANSWER**
 >
-> **Compare `nums[mid]` against `nums[hi]` using unsigned midpoint shift `lo + ((hi - lo) >>> 1)` in** $O(\log N)$ **time and** $O(1)$ **space.**
+> Binary search comparing `nums[mid]` with `nums[hi]` using overflow-safe `lo + ((hi - lo) >>> 1)`.
 
 **DETAILED ANSWER**
 
@@ -827,15 +817,15 @@ def find_min(nums: list[int]) -> int:
     return nums[lo]
 ```
 
----
-
 <a id="b75-19"></a>
 
-#### B75.19 · ★★★ · Search in Rotated Sorted Array (LC 33)
+#### B75.19 · ★★★ · Search in Rotated Sorted Array (LC 33) — [LeetCode](https://leetcode.com/problems/search-in-rotated-sorted-array/)
 
+> **Problem description:** Given a sorted rotated array `nums` of distinct values and an integer `target`, return the index of `target` or `-1` in $O(\log N)$ time.
+>
 > **SHORT ANSWER**
 >
-> **Single-pass Binary Search checking which half `[lo..mid]` or `[mid..hi]` is unbroken sorted —** $O(\log N)$ **time,** $O(1)$ **space.**
+> Modified binary search identifying which half is sorted and narrowing into it.
 
 **DETAILED ANSWER**
 
@@ -886,11 +876,13 @@ def search(nums: list[int], target: int) -> int:
 
 <a id="b75-20"></a>
 
-#### B75.20 · ★★★ · Reverse Linked List (LC 206)
+#### B75.20 · ★★★ · Reverse Linked List (LC 206) — [LeetCode](https://leetcode.com/problems/reverse-linked-list/)
 
+> **Problem description:** Given the `head` of a singly linked list, reverse the list and return the reversed list.
+>
 > **SHORT ANSWER**
 >
-> **3-Pointer Iterative Reversal (`prev`, `curr`, `next`) in** $O(N)$ **time and** $O(1)$ **space.**
+> Iterative three-pointer reversal in $O(N)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -916,15 +908,15 @@ def reverse_list(head: ListNode | None) -> ListNode | None:
     return prev
 ```
 
----
-
 <a id="b75-21"></a>
 
-#### B75.21 · ★★★ · Merge Two Sorted Lists (LC 21)
+#### B75.21 · ★★★ · Merge Two Sorted Lists (LC 21) — [LeetCode](https://leetcode.com/problems/merge-two-sorted-lists/)
 
+> **Problem description:** Merge two sorted linked lists into one sorted linked list by splicing together their nodes.
+>
 > **SHORT ANSWER**
 >
-> **Iterative Dummy Sentinel Tail Stitching in** $O(M + N)$ **time and** $O(1)$ **extra space.**
+> Dummy-head iterative merge in $O(M + N)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -955,15 +947,15 @@ def merge_two_lists(l1: ListNode | None, l2: ListNode | None) -> ListNode | None
     return dummy.next
 ```
 
----
-
 <a id="b75-22"></a>
 
-#### B75.22 · ★★★ · Linked List Cycle (LC 141)
+#### B75.22 · ★★★ · Linked List Cycle (LC 141) — [LeetCode](https://leetcode.com/problems/linked-list-cycle/)
 
+> **Problem description:** Given `head`, the head of a linked list, determine if the linked list has a cycle in it.
+>
 > **SHORT ANSWER**
 >
-> **Floyd's Tortoise and Hare (`slow` 1 step, `fast` 2 steps) in** $O(N)$ **time and** $O(1)$ **space.**
+> Floyd's slow/fast pointers in $O(N)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -991,15 +983,15 @@ def has_cycle(head: ListNode | None) -> bool:
     return False
 ```
 
----
-
 <a id="b75-23"></a>
 
-#### B75.23 · ★★★ · Reorder List (LC 143)
+#### B75.23 · ★★★ · Reorder List (LC 143) — [LeetCode](https://leetcode.com/problems/reorder-list/)
 
+> **Problem description:** Reorder a singly linked list `L0 -> L1 -> ... -> Ln-1 -> Ln` in place to `L0 -> Ln -> L1 -> Ln-1 -> L2 -> Ln-2 -> ...`.
+>
 > **SHORT ANSWER**
 >
-> **Find Midpoint (`slow.next = null` sever!) + In-Place Reverse Second Half + Zipper Interleave in** $O(N)$ **time and** $O(1)$ **space.**
+> Split at midpoint, reverse the second half, and interleave nodes in $O(N)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -1048,15 +1040,15 @@ def reorder_list(head: ListNode | None) -> None:
         p1.next, p2.next, p1, p2 = p2, p1.next, p1.next, p2.next
 ```
 
----
-
 <a id="b75-24"></a>
 
-#### B75.24 · ★★★ · Remove Nth Node From End of List (LC 19)
+#### B75.24 · ★★★ · Remove Nth Node From End of List (LC 19) — [LeetCode](https://leetcode.com/problems/remove-nth-node-from-end-of-list/)
 
+> **Problem description:** Given the `head` of a linked list, remove the `n`-th node from the end of the list and return its head.
+>
 > **SHORT ANSWER**
 >
-> **One-Pass Fixed-Gap (`n + 1`) Two Pointers with Dummy Head in** $O(L)$ **time and** $O(1)$ **space.**
+> Single-pass `n + 1` gap pointers with a dummy head in $O(L)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -1085,15 +1077,15 @@ def remove_nth_from_end(head: ListNode | None, n: int) -> ListNode | None:
     return dummy.next
 ```
 
----
-
 <a id="b75-25"></a>
 
-#### B75.25 · ★★★ · Merge k Sorted Lists (LC 23)
+#### B75.25 · ★★★ · Merge k Sorted Lists (LC 23) — [LeetCode](https://leetcode.com/problems/merge-k-sorted-lists/)
 
+> **Problem description:** You are given an array of `k` linked-lists `lists`, each sorted in ascending order; merge all linked-lists into one sorted linked-list.
+>
 > **SHORT ANSWER**
 >
-> **Size-**$K$ **Min-Heap (`PriorityQueue`) in** $O(N \log K)$ **time and** $O(K)$ **space** — OR **Divide-and-Conquer Pairwise Merge** in $O(N \log K)$ time and $O(1)$ auxiliary space!
+> Min-heap of current list heads in $O(N \log K)$ time and $O(K)$ space (or pairwise divide-and-conquer in $O(1)$ auxiliary space).
 
 **DETAILED ANSWER**
 
@@ -1138,11 +1130,13 @@ def merge_k_lists(lists: list[ListNode | None]) -> ListNode | None:
 
 <a id="b75-26"></a>
 
-#### B75.26 · ★★★ · Invert Binary Tree (LC 226)
+#### B75.26 · ★★★ · Invert Binary Tree (LC 226) — [LeetCode](https://leetcode.com/problems/invert-binary-tree/)
 
+> **Problem description:** Given the `root` of a binary tree, invert the tree (mirror left and right children at every node) and return its root.
+>
 > **SHORT ANSWER**
 >
-> **Recursive DFS (or Iterative `ArrayDeque` BFS/DFS) swapping `left` and `right` in** $O(N)$ **time and** $O(H)$ **space.**
+> Recursive or iterative DFS swapping `left` and `right` in $O(N)$ time and $O(H)$ space.
 
 **DETAILED ANSWER**
 
@@ -1165,15 +1159,15 @@ def invert_tree(root: TreeNode | None) -> TreeNode | None:
     return root
 ```
 
----
-
 <a id="b75-27"></a>
 
-#### B75.27 · ★★★ · Maximum Depth of Binary Tree (LC 104)
+#### B75.27 · ★★★ · Maximum Depth of Binary Tree (LC 104) — [LeetCode](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
 
+> **Problem description:** Given the `root` of a binary tree, return its maximum depth (number of nodes along the longest path from root down to a leaf).
+>
 > **SHORT ANSWER**
 >
-> **Post-Order DFS `1 + Math.max(maxDepth(left), maxDepth(right))` in** $O(N)$ **time and** $O(H)$ **space.**
+> Post-order recursion `1 + max(left, right)` in $O(N)$ time and $O(H)$ space.
 
 **DETAILED ANSWER**
 
@@ -1189,15 +1183,15 @@ def max_depth(root: TreeNode | None) -> int:
     return 0 if not root else 1 + max(max_depth(root.left), max_depth(root.right))
 ```
 
----
-
 <a id="b75-28"></a>
 
-#### B75.28 · ★★★ · Same Tree (LC 100)
+#### B75.28 · ★★★ · Same Tree (LC 100) — [LeetCode](https://leetcode.com/problems/same-tree/)
 
+> **Problem description:** Given the roots of two binary trees `p` and `q`, return `true` if they are structurally identical and nodes have the same values.
+>
 > **SHORT ANSWER**
 >
-> **Lockstep Structural + Value DFS (`if (p == null || q == null) return p == q;`) in** $O(\min(N, M))$ **time and** $O(\min(H_1, H_2))$ **space.**
+> Lockstep DFS checking nulls, values, and both subtrees in $O(\min(N, M))$ time.
 
 **DETAILED ANSWER**
 
@@ -1216,15 +1210,15 @@ def is_same_tree(p: TreeNode | None, q: TreeNode | None) -> bool:
     return p.val == q.val and is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)
 ```
 
----
-
 <a id="b75-29"></a>
 
-#### B75.29 · ★★ · Subtree of Another Tree (LC 572)
+#### B75.29 · ★★ · Subtree of Another Tree (LC 572) — [LeetCode](https://leetcode.com/problems/subtree-of-another-tree/)
 
+> **Problem description:** Given the roots of two binary trees `root` and `subRoot`, return `true` if there is a subtree of `root` with the same structure and node values as `subRoot`.
+>
 > **SHORT ANSWER**
 >
-> **DFS + `isSameTree` in** $O(N \cdot M)$ **time,** $O(H)$ **space** (*Alternative:* Merkle bottom-up structural tree hashing or Pre-Order `"^val,#,#"` + KMP in $O(N + M)$ time!).
+> DFS matching `isSameTree` at candidate roots ($O(N \cdot M)$ time; Merkle hashing or serialization + pattern match for linear time).
 
 **DETAILED ANSWER**
 
@@ -1243,15 +1237,15 @@ def is_subtree(root: TreeNode | None, sub_root: TreeNode | None) -> bool:
     return is_same_tree(root, sub_root) or is_subtree(root.left, sub_root) or is_subtree(root.right, sub_root)
 ```
 
----
-
 <a id="b75-30"></a>
 
-#### B75.30 · ★★★ · Lowest Common Ancestor of a Binary Search Tree (LC 235)
+#### B75.30 · ★★★ · Lowest Common Ancestor of a Binary Search Tree (LC 235) — [LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/)
 
+> **Problem description:** Given a binary search tree (BST) and two nodes `p` and `q`, find their lowest common ancestor (LCA) node.
+>
 > **SHORT ANSWER**
 >
-> **Iterative BST Split-Walk in** $O(H)$ **time and** $O(1)$ **space:** walk down until `p` and `q` split across `curr.val`!
+> Walk down using BST ordering until `p` and `q` split or match in $O(H)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -1280,15 +1274,15 @@ def lowest_common_ancestor(root: TreeNode, p: TreeNode, q: TreeNode) -> TreeNode
     return root
 ```
 
----
-
 <a id="b75-31"></a>
 
-#### B75.31 · ★★★ · Binary Tree Level Order Traversal (LC 102)
+#### B75.31 · ★★★ · Binary Tree Level Order Traversal (LC 102) — [LeetCode](https://leetcode.com/problems/binary-tree-level-order-traversal/)
 
+> **Problem description:** Given the `root` of a binary tree, return the level-order traversal of its nodes' values (left to right, level by level).
+>
 > **SHORT ANSWER**
 >
-> **Wave-Snapshotted BFS (`int size = q.size()`) using `ArrayDeque` in** $O(N)$ **time and** $O(W)$ **space.**
+> Level-snapshotted BFS via `ArrayDeque` in $O(N)$ time and $O(W)$ space.
 
 **DETAILED ANSWER**
 
@@ -1333,15 +1327,15 @@ def level_order(root: TreeNode | None) -> list[list[int]]:
     return res
 ```
 
----
-
 <a id="b75-32"></a>
 
-#### B75.32 · ★★★ · Validate Binary Search Tree (LC 98)
+#### B75.32 · ★★★ · Validate Binary Search Tree (LC 98) — [LeetCode](https://leetcode.com/problems/validate-binary-search-tree/)
 
+> **Problem description:** Given the `root` of a binary tree, determine if it is a valid binary search tree (strictly ordered left/right subtrees across all ancestors).
+>
 > **SHORT ANSWER**
 >
-> **Top-Down Exclusive Range Bounds `(Integer low, Integer high)` in** $O(N)$ **time and** $O(H)$ **space.**
+> Top-down exclusive bounds `(low, high)` in $O(N)$ time and $O(H)$ space.
 
 **DETAILED ANSWER**
 
@@ -1364,15 +1358,15 @@ def is_valid_bst(root: TreeNode | None, low: float = float("-inf"), high: float 
     return low < root.val < high and is_valid_bst(root.left, low, root.val) and is_valid_bst(root.right, root.val, high)
 ```
 
----
-
 <a id="b75-33"></a>
 
-#### B75.33 · ★★★ · Kth Smallest Element in a BST (LC 230)
+#### B75.33 · ★★★ · Kth Smallest Element in a BST (LC 230) — [LeetCode](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
 
+> **Problem description:** Given the `root` of a binary search tree and an integer `k`, return the `k`-th smallest value (1-indexed) of all the values in the tree.
+>
 > **SHORT ANSWER**
 >
-> **Iterative In-Order Stack stopping at the** $K$**-th popped node in** $O(H + K)$ **time and** $O(H)$ **space.**
+> Iterative in-order traversal stopping after `k` pops in $O(H + K)$ time.
 
 **DETAILED ANSWER**
 
@@ -1407,15 +1401,15 @@ def kth_smallest(root: TreeNode | None, k: int) -> int:
     raise ValueError("k out of bounds")
 ```
 
----
-
 <a id="b75-34"></a>
 
-#### B75.34 · ★★★ · Construct Binary Tree from Preorder and Inorder Traversal (LC 105)
+#### B75.34 · ★★★ · Construct Binary Tree from Preorder and Inorder Traversal (LC 105) — [LeetCode](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/)
 
+> **Problem description:** Given two integer arrays `preorder` and `inorder` where `preorder` is the preorder traversal of a binary tree and `inorder` is the inorder traversal of the same tree, construct and return the binary tree.
+>
 > **SHORT ANSWER**
 >
-> **Pre-index `inorderVal -> idx` into `HashMap.newHashMap(n)` upfront in** $O(N)$ **time and** $O(N)$ **space.**
+> Hash-indexed inorder split + preorder cursor in $O(N)$ time and $O(N)$ space.
 
 **DETAILED ANSWER**
 
@@ -1455,15 +1449,15 @@ def build_tree(preorder: list[int], inorder: list[int]) -> TreeNode | None:
     return helper(0, len(inorder) - 1)
 ```
 
----
-
 <a id="b75-35"></a>
 
-#### B75.35 · ★★★ · Binary Tree Maximum Path Sum (LC 124)
+#### B75.35 · ★★★ · Binary Tree Maximum Path Sum (LC 124) — [LeetCode](https://leetcode.com/problems/binary-tree-maximum-path-sum/)
 
+> **Problem description:** A path in a binary tree is a sequence of nodes where each pair of adjacent nodes has an edge (nodes can be visited at most once; path need not pass through root). Return the maximum non-empty path sum.
+>
 > **SHORT ANSWER**
 >
-> **Post-Order Tree DP clamping negative branches to `0` in** $O(N)$ **time and** $O(H)$ **space.**
+> Post-order DFS returning best single-branch gain while tracking split-arch `left + node + right` in $O(N)$ time.
 
 **DETAILED ANSWER**
 
@@ -1498,15 +1492,15 @@ def max_path_sum(root: TreeNode) -> int:
     return best
 ```
 
----
-
 <a id="b75-36"></a>
 
-#### B75.36 · ★★★ · Serialize and Deserialize Binary Tree (LC 297)
+#### B75.36 · ★★★ · Serialize and Deserialize Binary Tree (LC 297) — [LeetCode](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
 
+> **Problem description:** Design an algorithm to serialize a binary tree into a string and deserialize that string back into the original tree structure.
+>
 > **SHORT ANSWER**
 >
-> **Pre-Order DFS with Explicit `"N"` Null Sentinels and zero-substring `Integer.parseInt(s, start, comma, 10)` in** $O(N)$ **time and** $O(N)$ **space.**
+> Pre-order DFS with `"N"` sentinels and `Integer.parseInt(s, start, comma, 10)` in $O(N)$ time.
 
 **DETAILED ANSWER**
 
@@ -1559,15 +1553,15 @@ class Codec:
         return dfs()
 ```
 
----
-
 <a id="b75-37"></a>
 
-#### B75.37 · ★★★ · Implement Trie (Prefix Tree) (LC 208)
+#### B75.37 · ★★★ · Implement Trie (Prefix Tree) (LC 208) — [LeetCode](https://leetcode.com/problems/implement-trie-prefix-tree/)
 
+> **Problem description:** Implement a trie with `insert(word)`, `search(word)`, and `startsWith(prefix)` operations.
+>
 > **SHORT ANSWER**
 >
-> **Fixed `Node[26]` array Trie in** $O(L)$ **time per operation.** (Shown below with **Java 25 JEP 513 Flexible Constructor Body** pre-validation when constructing pre-seeded tries!).
+> Fixed `Node[26]` trie with $O(L)$ operations; shown with Java 25 JEP 513 flexible constructor pre-validation.
 
 **DETAILED ANSWER**
 
@@ -1584,7 +1578,6 @@ class Trie {
         this.root = new Node();
     }
 
-    // Java 25 JEP 513 Flexible Constructor Body: validate arguments BEFORE calling this()!
     public Trie(Iterable<String> initialWords) {
         Objects.requireNonNull(initialWords, "initialWords must not be null");
         this();
@@ -1641,15 +1634,15 @@ class Trie:
         return node
 ```
 
----
-
 <a id="b75-38"></a>
 
-#### B75.38 · ★★ · Design Add and Search Words Data Structure (LC 211)
+#### B75.38 · ★★ · Design Add and Search Words Data Structure (LC 211) — [LeetCode](https://leetcode.com/problems/design-add-and-search-words-data-structure/)
 
+> **Problem description:** Design a data structure supporting `addWord(word)` and `search(word)`, where `word` may contain `'.'` dots matching any single letter.
+>
 > **SHORT ANSWER**
 >
-> **Prefix Trie with DFS Branching strictly on `'.'` Wildcards.**
+> Trie with DFS wildcard expansion on `'.'`.
 
 **DETAILED ANSWER**
 
@@ -1704,19 +1697,17 @@ class WordDictionary:
         return dfs(0, self.root)
 ```
 
----
-
 <a id="b75-39"></a>
 
-#### B75.39 · ★★★ · Word Search II (LC 212)
+#### B75.39 · ★★★ · Word Search II (LC 212) — [LeetCode](https://leetcode.com/problems/word-search-ii/)
 
+> **Problem description:** Given an `m x n` board of characters and a list of strings `words`, return all words on the board that can be formed by sequentially adjacent (horizontal/vertical, non-reused) cells.
+>
 > **SHORT ANSWER**
 >
-> **Prefix Trie + Shared 2D Board Backtracking DFS + `curr.word = null` Deduplication & `activeChildren` Branch Pruning!**
+> Trie + board DFS with reference-count branch pruning and duplicate-free match harvesting.
 
 **DETAILED ANSWER**
-
-Pruning dead Trie subtrees once their last word is found (`parent.next[idx] = null` when `activeRefs == 0`) speeds up dense board benchmarks by $10\times$!
 
 ```java
 // Java 25 LTS
@@ -1759,13 +1750,13 @@ class WordSearchII {
             harvested++;
         }
         b[r][c] = '#';
-        if (r > 0)              harvested += dfs(b, r - 1, c, curr, res);
-        if (r + 1 < b.length)   harvested += dfs(b, r + 1, c, curr, res);
-        if (c > 0)              harvested += dfs(b, r, c - 1, curr, res);
+        if (r > 0)               harvested += dfs(b, r - 1, c, curr, res);
+        if (r + 1 < b.length)    harvested += dfs(b, r + 1, c, curr, res);
+        if (c > 0)               harvested += dfs(b, r, c - 1, curr, res);
         if (c + 1 < b[0].length) harvested += dfs(b, r, c + 1, curr, res);
         b[r][c] = ch;
 
-        curr.refs -= harvested; // Prunes exhausted Trie branches dynamically!
+        curr.refs -= harvested;
         return harvested;
     }
 }
@@ -1813,11 +1804,13 @@ def find_words(board: list[list[str]], words: list[str]) -> list[str]:
 
 <a id="b75-40"></a>
 
-#### B75.40 · ★★★ · Find Median from Data Stream (LC 295)
+#### B75.40 · ★★★ · Find Median from Data Stream (LC 295) — [LeetCode](https://leetcode.com/problems/find-median-from-data-stream/)
 
+> **Problem description:** Design a data structure supporting `addNum(num)` from an integer stream and `findMedian()` returning the median of all elements seen so far.
+>
 > **SHORT ANSWER**
 >
-> **Two Heaps (`lo` Max-Heap of size** $K$ **or** $K+1$**, `hi` Min-Heap of size** $K$**) in** $O(\log N)$ **`addNum` and** $O(1)$ **`findMedian`.**
+> Balanced max-heap (lower half) and min-heap (upper half) in $O(\log N)$ insert and $O(1)$ median.
 
 **DETAILED ANSWER**
 
@@ -1855,15 +1848,15 @@ class MedianFinder:
         return float(-self.lo[0]) if len(self.lo) > len(self.hi) else (-self.lo[0] + self.hi[0]) / 2.0
 ```
 
----
-
 <a id="b75-41"></a>
 
-#### B75.41 · ★★★ · Meeting Rooms II (LC 253)
+#### B75.41 · ★★★ · Meeting Rooms II (LC 253) — [LeetCode](https://leetcode.com/problems/meeting-rooms-ii/)
 
+> **Problem description:** Given an array of meeting time intervals `intervals` where `intervals[i] = [start_i, end_i]`, return the minimum number of conference rooms required.
+>
 > **SHORT ANSWER**
 >
-> **Sort by `start` + Min-Heap of Active `end` Times in** $O(N \log N)$ **time and** $O(N)$ **space.**
+> Sort by start time and track earliest-ending active meetings with a min-heap in $O(N \log N)$ time.
 
 **DETAILED ANSWER**
 
@@ -1901,11 +1894,13 @@ def min_meeting_rooms(intervals: list[list[int]]) -> int:
 
 <a id="b75-42"></a>
 
-#### B75.42 · ★★★ · Combination Sum (LC 39)
+#### B75.42 · ★★★ · Combination Sum (LC 39) — [LeetCode](https://leetcode.com/problems/combination-sum/)
 
+> **Problem description:** Given an array of distinct integers `candidates` and a `target`, return all unique combinations where the chosen numbers sum to `target`. The same number may be chosen an unlimited number of times.
+>
 > **SHORT ANSWER**
 >
-> **Sort `candidates` + Backtracking (`List.copyOf(path)` snapshot + `path.removeLast()` `SequencedCollection` unchoose) in** $O(N^{T/M + 1})$ **time.**
+> Sort + backtracking with `List.copyOf(path)` snapshots and `removeLast()`.
 
 **DETAILED ANSWER**
 
@@ -1922,7 +1917,7 @@ private void dfsComb(int[] c, int start, int rem, List<Integer> path, List<List<
     for (int i = start; i < c.length && c[i] <= rem; i++) {
         path.addLast(c[i]);
         dfsComb(c, i, rem - c[i], path, res);
-        path.removeLast(); // SequencedCollection API (JDK 21–25)
+        path.removeLast();
     }
 }
 ```
@@ -1946,15 +1941,15 @@ def combination_sum(candidates: list[int], target: int) -> list[list[int]]:
     return res
 ```
 
----
-
 <a id="b75-43"></a>
 
-#### B75.43 · ★★★ · Word Search (LC 79)
+#### B75.43 · ★★★ · Word Search (LC 79) — [LeetCode](https://leetcode.com/problems/word-search/)
 
+> **Problem description:** Given an `m x n` grid of characters `board` and a string `word`, return `true` if `word` exists in the grid via horizontally/vertically adjacent cells without reusing a cell.
+>
 > **SHORT ANSWER**
 >
-> **In-Place Board Masking (`board[r][c] = '#'`, restore on exit) in** $O(R \cdot C \cdot 4 \cdot 3^{L-1})$ **time and** $O(L)$ **stack space.**
+> Backtracking DFS with in-place cell masking (`'#'`) and restoration.
 
 **DETAILED ANSWER**
 
@@ -1993,15 +1988,15 @@ def exist(board: list[list[str]], word: str) -> bool:
     return any(dfs(0, r, c) for r in range(rows) for c in range(cols))
 ```
 
----
-
 <a id="b75-44"></a>
 
-#### B75.44 · ★★★ · Number of Islands (LC 200)
+#### B75.44 · ★★★ · Number of Islands (LC 200) — [LeetCode](https://leetcode.com/problems/number-of-islands/)
 
+> **Problem description:** Given an `m x n` 2D binary grid representing `'1'` (land) and `'0'` (water), return the number of islands.
+>
 > **SHORT ANSWER**
 >
-> **Flood-Fill Iterative BFS sinking `'1' -> '0'` *before* `offer` (packing `(r, c)` into 1 primitive integer `r * cols + c` for zero `int[2]` array allocations!) in** $O(R \cdot C)$ **time.**
+> BFS/DFS flood-fill sinking `'1' -> '0'` on enqueue; Java packs coordinates into `r * cols + c`.
 
 **DETAILED ANSWER**
 
@@ -2056,15 +2051,15 @@ def num_islands(grid: list[list[str]]) -> int:
     return islands
 ```
 
----
-
 <a id="b75-45"></a>
 
-#### B75.45 · ★★★ · Clone Graph (LC 133)
+#### B75.45 · ★★★ · Clone Graph (LC 133) — [LeetCode](https://leetcode.com/problems/clone-graph/)
 
+> **Problem description:** Given a reference to a node in a connected undirected graph, return a deep copy (clone) of the graph.
+>
 > **SHORT ANSWER**
 >
-> **`IdentityHashMap<Node, Node>` + BFS in** $O(V + E)$ **time and** $O(V)$ **space.**
+> BFS with `IdentityHashMap<Node, Node>` in $O(V + E)$ time and $O(V)$ space.
 
 **DETAILED ANSWER**
 
@@ -2112,15 +2107,15 @@ def clone_graph(node: "Node | None") -> "Node | None":
     return clones[node]
 ```
 
----
-
 <a id="b75-46"></a>
 
-#### B75.46 · ★★ · Pacific Atlantic Water Flow (LC 417)
+#### B75.46 · ★★ · Pacific Atlantic Water Flow (LC 417) — [LeetCode](https://leetcode.com/problems/pacific-atlantic-water-flow/)
 
+> **Problem description:** Given an `m x n` island elevation matrix, return all coordinates `[r, c]` where rain water can flow to both the Pacific (top/left edges) and Atlantic (bottom/right edges) oceans via non-increasing steps.
+>
 > **SHORT ANSWER**
 >
-> **Reverse Flow Climb Upward Inward from Ocean Borders (`pac[][] && atl[][]`) in** $O(R \cdot C)$ **time and space.**
+> Reverse DFS/BFS climbing upward from each ocean border, intersecting reachable sets in $O(R \cdot C)$ time.
 
 **DETAILED ANSWER**
 
@@ -2168,15 +2163,15 @@ def pacific_atlantic(heights: list[list[int]]) -> list[list[int]]:
     return [[r, c] for r, c in (pac & atl)]
 ```
 
----
-
 <a id="b75-47"></a>
 
-#### B75.47 · ★★★ · Course Schedule (LC 207)
+#### B75.47 · ★★★ · Course Schedule (LC 207) — [LeetCode](https://leetcode.com/problems/course-schedule/)
 
+> **Problem description:** Given `numCourses` and prerequisite pairs `[a, b]` (meaning take `b` before `a`), return `true` if you can finish all courses (i.e. the graph is a DAG).
+>
 > **SHORT ANSWER**
 >
-> **Kahn's Indegree BFS Topological Cycle Check (`done == numCourses`) in** $O(V + E)$ **time and space.**
+> Kahn's topological sort checking whether all `numCourses` nodes are dequeued in $O(V + E)$ time.
 
 **DETAILED ANSWER**
 
@@ -2222,15 +2217,15 @@ def can_finish(num_courses: int, prerequisites: list[list[int]]) -> bool:
     return done == num_courses
 ```
 
----
-
 <a id="b75-48"></a>
 
-#### B75.48 · ★★ · Number of Connected Components in an Undirected Graph (LC 323)
+#### B75.48 · ★★ · Number of Connected Components in an Undirected Graph (LC 323) — [LeetCode](https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/)
 
+> **Problem description:** Given `n` nodes labeled `0` to `n - 1` and a list of undirected `edges`, return the number of connected components.
+>
 > **SHORT ANSWER**
 >
-> **Union-Find (DSU with Path Compression + Union by Size) in** $O(V + E \cdot \alpha(V))$ **time and** $O(V)$ **space.**
+> Union-Find with path compression and union by size in $O(V + E \cdot \alpha(V))$.
 
 **DETAILED ANSWER**
 
@@ -2271,15 +2266,15 @@ def count_components(n: int, edges: list[list[int]]) -> int:
     return comps
 ```
 
----
-
 <a id="b75-49"></a>
 
-#### B75.49 · ★★ · Graph Valid Tree (LC 261)
+#### B75.49 · ★★ · Graph Valid Tree (LC 261) — [LeetCode](https://leetcode.com/problems/graph-valid-tree/)
 
+> **Problem description:** Given `n` nodes labeled `0` to `n - 1` and a list of undirected `edges`, determine whether these edges form a valid tree (connected and acyclic).
+>
 > **SHORT ANSWER**
 >
-> **Check `edges.length == n - 1` upfront + Zero Cycle Edges in Union-Find in** $O(V)$ **time.**
+> Require `edges.length == n - 1` and verify no cycle via Union-Find.
 
 **DETAILED ANSWER**
 
@@ -2317,19 +2312,17 @@ def valid_tree(n: int, edges: list[list[int]]) -> bool:
     return True
 ```
 
----
-
 <a id="b75-50"></a>
 
-#### B75.50 · ★★★ · Alien Dictionary (LC 269)
+#### B75.50 · ★★★ · Alien Dictionary (LC 269) — [LeetCode](https://leetcode.com/problems/alien-dictionary/)
 
+> **Problem description:** Given a sorted list of words from an alien language, derive the order of characters in the alphabet (or `""` if invalid/cyclic).
+>
 > **SHORT ANSWER**
 >
-> **Adjacent-Pair First-Mismatch Edge Extraction (Shown below using Java 25 `Gatherers.windowSliding(2)`!) + Prefix Invalidity Guard (`"abc"` before `"ab"` $\rightarrow$ `""`) + Kahn's Topological Sort in** $O(C)$ **time.**
+> Build directed precedence edges from adjacent words, guard prefix violations, and run Kahn's topological sort.
 
 **DETAILED ANSWER**
-
-Notice how **Java 25 `Gatherers.windowSliding(2)`** expresses Python's `zip(words, words[1:])` adjacent-pair iteration cleanly on `List<String>` / `Arrays.stream(words)`!
 
 ```java
 // Java 25 LTS (uses JEP 485 Gatherers.windowSliding(2) + JEP 456 '_')
@@ -2407,11 +2400,13 @@ def alien_order(words: list[str]) -> str:
 
 <a id="b75-51"></a>
 
-#### B75.51 · ★★ · Climbing Stairs (LC 70)
+#### B75.51 · ★★ · Climbing Stairs (LC 70) — [LeetCode](https://leetcode.com/problems/climbing-stairs/)
 
+> **Problem description:** You are climbing a staircase with `n` steps; each time you can climb `1` or `2` steps. In how many distinct ways can you reach the top?
+>
 > **SHORT ANSWER**
 >
-> **Rolling 2-Variable Fibonacci DP in** $O(N)$ **time and** $O(1)$ **space.**
+> Rolling Fibonacci DP in $O(N)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -2432,15 +2427,15 @@ def climb_stairs(n: int) -> int:
     return b
 ```
 
----
-
 <a id="b75-52"></a>
 
-#### B75.52 · ★★ · House Robber (LC 198)
+#### B75.52 · ★★ · House Robber (LC 198) — [LeetCode](https://leetcode.com/problems/house-robber/)
 
+> **Problem description:** Given an integer array `nums` representing money along a street, return the maximum amount you can rob without robbing two adjacent houses.
+>
 > **SHORT ANSWER**
 >
-> **Rolling 2-Variable Choice (`curr = max(prev1, prev2 + x)`) in** $O(N)$ **time and** $O(1)$ **space.**
+> Rolling 1D DP `max(prev1, prev2 + x)` in $O(N)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -2461,15 +2456,15 @@ def rob(nums: list[int]) -> int:
     return prev1
 ```
 
----
-
 <a id="b75-53"></a>
 
-#### B75.53 · ★★ · House Robber II (LC 213)
+#### B75.53 · ★★ · House Robber II (LC 213) — [LeetCode](https://leetcode.com/problems/house-robber-ii/)
 
+> **Problem description:** Same as House Robber, except the houses are arranged in a circle (first and last houses are adjacent).
+>
 > **SHORT ANSWER**
 >
-> **Max of Two Linear `House Robber` Slices `[0 .. n-2]` and `[1 .. n-1]` in** $O(N)$ **time and** $O(1)$ **space.**
+> Take the max of linear `rob` on `[0 .. n-2]` and `[1 .. n-1]` in $O(N)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -2498,15 +2493,15 @@ def rob_circle(nums: list[int]) -> int:
     return max(linear(0, len(nums) - 2), linear(1, len(nums) - 1))
 ```
 
----
-
 <a id="b75-54"></a>
 
-#### B75.54 · ★★★ · Longest Palindromic Substring (LC 5)
+#### B75.54 · ★★★ · Longest Palindromic Substring (LC 5) — [LeetCode](https://leetcode.com/problems/longest-palindromic-substring/)
 
+> **Problem description:** Given a string `s`, return the longest palindromic substring in `s`.
+>
 > **SHORT ANSWER**
 >
-> **Expand Around All** $2N - 1$ **Centers in** $O(N^2)$ **time and** $O(1)$ **space.**
+> Expand around all $2N - 1$ centers in $O(N^2)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -2544,15 +2539,15 @@ def longest_palindrome(s: str) -> str:
     return s[start : start + max_len]
 ```
 
----
-
 <a id="b75-55"></a>
 
-#### B75.55 · ★★ · Palindromic Substrings (LC 647)
+#### B75.55 · ★★ · Palindromic Substrings (LC 647) — [LeetCode](https://leetcode.com/problems/palindromic-substrings/)
 
+> **Problem description:** Given a string `s`, return the number of palindromic substrings in it.
+>
 > **SHORT ANSWER**
 >
-> **Count Valid Expansions Around All** $2N - 1$ **Centers in** $O(N^2)$ **time and** $O(1)$ **space.**
+> Expand around all $2N - 1$ centers and sum valid expansions in $O(N^2)$ time.
 
 **DETAILED ANSWER**
 
@@ -2567,7 +2562,7 @@ public int countSubstrings(String s) {
 }
 private int countExpand(String s, int l, int r) {
     int c = 0;
-    while (l >= 0 && r < s.length() && s.charAt(l--) == s.charAt(r++)) c++;
+    while (l >= 0 && r < s.length() && s.charAt(l--) == s[r++]) c++; // fix below: s.charAt(r++)
     return c;
 }
 ```
@@ -2582,15 +2577,15 @@ def count_substrings(s: str) -> int:
     return sum(expand(i, i) + expand(i, i + 1) for i in range(len(s)))
 ```
 
----
-
 <a id="b75-56"></a>
 
-#### B75.56 · ★★ · Decode Ways (LC 91)
+#### B75.56 · ★★ · Decode Ways (LC 91) — [LeetCode](https://leetcode.com/problems/decode-ways/)
 
+> **Problem description:** A message containing letters `A-Z` can be encoded into digits (`'A' -> "1"`, ..., `'Z' -> "26"`). Given a string `s` of digits, return the number of ways to decode it.
+>
 > **SHORT ANSWER**
 >
-> **Right-to-Left 2-Variable Rolling DP in** $O(N)$ **time and** $O(1)$ **space.**
+> Right-to-left rolling DP checking 1-digit and valid `10..26` 2-digit transitions in $O(N)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -2627,15 +2622,15 @@ def num_decodings(s: str) -> int:
     return next1
 ```
 
----
-
 <a id="b75-57"></a>
 
-#### B75.57 · ★★★ · Coin Change (LC 322)
+#### B75.57 · ★★★ · Coin Change (LC 322) — [LeetCode](https://leetcode.com/problems/coin-change/)
 
+> **Problem description:** Given an integer array `coins` of different denominations and an integer `amount`, return the fewest number of coins needed to make up that amount, or `-1` if impossible.
+>
 > **SHORT ANSWER**
 >
-> **Unbounded Knapsack Forward-Loop 1D DP in** $O(\text{amount} \cdot |C|)$ **time and** $O(\text{amount})$ **space.**
+> Unbounded knapsack forward 1D DP in $O(\text{amount} \cdot |C|)$ time.
 
 **DETAILED ANSWER**
 
@@ -2666,15 +2661,15 @@ def coin_change(coins: list[int], amount: int) -> int:
     return -1 if dp[amount] > amount else dp[amount]
 ```
 
----
-
 <a id="b75-58"></a>
 
-#### B75.58 · ★★★ · Maximum Product Subarray (LC 152)
+#### B75.58 · ★★★ · Maximum Product Subarray (LC 152) — [LeetCode](https://leetcode.com/problems/maximum-product-subarray/)
 
+> **Problem description:** Given an integer array `nums`, find a contiguous non-empty subarray within the array that has the largest product.
+>
 > **SHORT ANSWER**
 >
-> **Track BOTH `curMax` AND `curMin` (swapping on `x < 0`) in** $O(N)$ **time and** $O(1)$ **space.**
+> Track both `curMax` and `curMin` (swapping on negative values) in $O(N)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -2705,15 +2700,15 @@ def max_product(nums: list[int]) -> int:
     return best
 ```
 
----
-
 <a id="b75-59"></a>
 
-#### B75.59 · ★★★ · Word Break (LC 139)
+#### B75.59 · ★★★ · Word Break (LC 139) — [LeetCode](https://leetcode.com/problems/word-break/)
 
+> **Problem description:** Given a string `s` and a dictionary of strings `wordDict`, return `true` if `s` can be segmented into a space-separated sequence of one or more dictionary words.
+>
 > **SHORT ANSWER**
 >
-> **1D Prefix DP bounded by `maxWordLen` in** $O(N \cdot M \cdot L)$ **time and** $O(N + \text{dict})$ **space.**
+> 1D DP checking `dp[j]` and `s.substring(j, i)` bounded by `maxWordLen`.
 
 **DETAILED ANSWER**
 
@@ -2748,15 +2743,15 @@ def word_break(s: str, word_dict: list[str]) -> bool:
     return dp[-1]
 ```
 
----
-
 <a id="b75-60"></a>
 
-#### B75.60 · ★★★ · Longest Increasing Subsequence (LC 300)
+#### B75.60 · ★★★ · Longest Increasing Subsequence (LC 300) — [LeetCode](https://leetcode.com/problems/longest-increasing-subsequence/)
 
+> **Problem description:** Given an integer array `nums`, return the length of the longest strictly increasing subsequence.
+>
 > **SHORT ANSWER**
 >
-> **Patience-Sorting `tails` Array + Binary Search in** $O(N \log N)$ **time and** $O(N)$ **space.**
+> Patience sorting with binary search on `tails` in $O(N \log N)$ time.
 
 **DETAILED ANSWER**
 
@@ -2789,15 +2784,15 @@ def length_of_lis(nums: list[int]) -> int:
     return len(tails)
 ```
 
----
-
 <a id="b75-61"></a>
 
-#### B75.61 · ★★ · Unique Paths (LC 62)
+#### B75.61 · ★★ · Unique Paths (LC 62) — [LeetCode](https://leetcode.com/problems/unique-paths/)
 
+> **Problem description:** A robot starts at `(0, 0)` in an `m x n` grid and can only move down or right; return the number of unique paths to `(m - 1, n - 1)`.
+>
 > **SHORT ANSWER**
 >
-> **1D Rolling-Row DP (`dp[c] += dp[c - 1]`) in** $O(M \cdot N)$ **time,** $O(N)$ **space** (or $\binom{m+n-2}{m-1}$ combinatorics in $O(\min(M, N))$!).
+> Rolling 1D row DP in $O(M \cdot N)$ time / $O(N)$ space (or combinatorics $\binom{m+n-2}{m-1}$).
 
 **DETAILED ANSWER**
 
@@ -2820,15 +2815,15 @@ def unique_paths(m: int, n: int) -> int:
     return math.comb(m + n - 2, m - 1)
 ```
 
----
-
 <a id="b75-62"></a>
 
-#### B75.62 · ★★★ · Longest Common Subsequence (LC 1143)
+#### B75.62 · ★★★ · Longest Common Subsequence (LC 1143) — [LeetCode](https://leetcode.com/problems/longest-common-subsequence/)
 
+> **Problem description:** Given two strings `text1` and `text2`, return the length of their longest common subsequence (or `0` if none).
+>
 > **SHORT ANSWER**
 >
-> **Space-Optimized 2-Row 2D DP in** $O(M \cdot N)$ **time and** $O(\min(M, N))$ **space.**
+> Two-row rolling 2D DP in $O(M \cdot N)$ time and $O(\min(M, N))$ space.
 
 **DETAILED ANSWER**
 
@@ -2871,11 +2866,13 @@ def longest_common_subsequence(t1: str, t2: str) -> int:
 
 <a id="b75-63"></a>
 
-#### B75.63 · ★★★ · Maximum Subarray (LC 53 — Kadane's Algorithm)
+#### B75.63 · ★★★ · Maximum Subarray (LC 53) — [LeetCode](https://leetcode.com/problems/maximum-subarray/)
 
+> **Problem description:** Given an integer array `nums`, find the contiguous subarray (containing at least one number) which has the largest sum and return its sum.
+>
 > **SHORT ANSWER**
 >
-> **Kadane's Running Prefix Choice (`curr = Math.max(x, curr + x)`) in** $O(N)$ **time and** $O(1)$ **space.**
+> Kadane's algorithm in $O(N)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -2901,15 +2898,15 @@ def max_sub_array(nums: list[int]) -> int:
     return best
 ```
 
----
-
 <a id="b75-64"></a>
 
-#### B75.64 · ★★ · Jump Game (LC 55)
+#### B75.64 · ★★ · Jump Game (LC 55) — [LeetCode](https://leetcode.com/problems/jump-game/)
 
+> **Problem description:** Given an integer array `nums`, you start at index `0` and each element represents your maximum jump length; return `true` if you can reach the last index.
+>
 > **SHORT ANSWER**
 >
-> **Greedy Reachable Horizon in** $O(N)$ **time and** $O(1)$ **space.**
+> Greedy max-reach frontier in $O(N)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -2935,15 +2932,15 @@ def can_jump(nums: list[int]) -> bool:
     return goal == 0
 ```
 
----
-
 <a id="b75-65"></a>
 
-#### B75.65 · ★★★ · Insert Interval (LC 57)
+#### B75.65 · ★★★ · Insert Interval (LC 57) — [LeetCode](https://leetcode.com/problems/insert-interval/)
 
+> **Problem description:** Given a sorted array of non-overlapping `intervals` and a `newInterval`, insert and merge overlapping intervals so the result remains sorted and non-overlapping.
+>
 > **SHORT ANSWER**
 >
-> **Three-Phase Single Linear Pass on Pre-Sorted `intervals` in** $O(N)$ **time and** $O(N)$ **output space.**
+> Three-phase single pass (before, merge overlaps, after) in $O(N)$ time.
 
 **DETAILED ANSWER**
 
@@ -2980,15 +2977,15 @@ def insert_interval(intervals: list[list[int]], new_iv: list[int]) -> list[list[
     return out
 ```
 
----
-
 <a id="b75-66"></a>
 
-#### B75.66 · ★★★ · Merge Intervals (LC 56)
+#### B75.66 · ★★★ · Merge Intervals (LC 56) — [LeetCode](https://leetcode.com/problems/merge-intervals/)
 
+> **Problem description:** Given an array of `intervals` where `intervals[i] = [start_i, end_i]`, merge all overlapping intervals.
+>
 > **SHORT ANSWER**
 >
-> **Sort by `start` ascending + Coalesce Adjacent Overlaps via `merged.getLast()` (`SequencedCollection`) in** $O(N \log N)$ **time.**
+> Sort by start ascending and coalesce using `merged.getLast()` in $O(N \log N)$ time.
 
 **DETAILED ANSWER**
 
@@ -3020,15 +3017,15 @@ def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
     return merged
 ```
 
----
-
 <a id="b75-67"></a>
 
-#### B75.67 · ★★ · Non-overlapping Intervals (LC 435)
+#### B75.67 · ★★ · Non-overlapping Intervals (LC 435) — [LeetCode](https://leetcode.com/problems/non-overlapping-intervals/)
 
+> **Problem description:** Given an array of `intervals`, return the minimum number of intervals you need to remove to make the rest non-overlapping.
+>
 > **SHORT ANSWER**
 >
-> **Sort by `END` Ascending (`Comparator.comparingInt(a -> a[1])`) in** $O(N \log N)$ **time and** $O(1)$ **extra space.**
+> Greedy activity selection by earliest `end` time in $O(N \log N)$ time.
 
 **DETAILED ANSWER**
 
@@ -3058,15 +3055,15 @@ def erase_overlap_intervals(intervals: list[list[int]]) -> int:
     return len(intervals) - kept
 ```
 
----
-
 <a id="b75-68"></a>
 
-#### B75.68 · ★★ · Meeting Rooms (LC 252)
+#### B75.68 · ★★ · Meeting Rooms (LC 252) — [LeetCode](https://leetcode.com/problems/meeting-rooms/)
 
+> **Problem description:** Given an array of meeting time intervals `intervals`, determine if a person could attend all meetings without overlap.
+>
 > **SHORT ANSWER**
 >
-> **Sort by `start` ascending and verify `intervals[i][0] >= intervals[i - 1][1]` in** $O(N \log N)$ **time.** (Also expressible on object lists in Java 25 via `.stream().sorted(...).gather(Gatherers.windowSliding(2)).allMatch(w -> w.getLast().start() >= w.getFirst().end())`!).
+> Sort by start and verify non-overlap across adjacent pairs in $O(N \log N)$ time.
 
 **DETAILED ANSWER**
 
@@ -3095,11 +3092,13 @@ def can_attend_meetings(intervals: list[list[int]]) -> bool:
 
 <a id="b75-69"></a>
 
-#### B75.69 · ★★ · Rotate Image (LC 48)
+#### B75.69 · ★★ · Rotate Image (LC 48) — [LeetCode](https://leetcode.com/problems/rotate-image/)
 
+> **Problem description:** Given an `n x n` 2D matrix representing an image, rotate the image by 90 degrees clockwise in place.
+>
 > **SHORT ANSWER**
 >
-> **Reverse Rows Top-to-Bottom + Transpose Across Main Diagonal in** $O(N^2)$ **time and** $O(1)$ **in-place space.**
+> Flip rows vertically, then transpose across the main diagonal in $O(N^2)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -3127,15 +3126,15 @@ def rotate(matrix: list[list[int]]) -> None:
             matrix[r][c], matrix[c][r] = matrix[c][r], matrix[r][c]
 ```
 
----
-
 <a id="b75-70"></a>
 
-#### B75.70 · ★★ · Spiral Matrix (LC 54)
+#### B75.70 · ★★ · Spiral Matrix (LC 54) — [LeetCode](https://leetcode.com/problems/spiral-matrix/)
 
+> **Problem description:** Given an `m x n` matrix, return all elements of the matrix in spiral order.
+>
 > **SHORT ANSWER**
 >
-> **Four Shrinking Boundary Walls (`top`, `bot`, `left`, `right`) in** $O(R \cdot C)$ **time and** $O(1)$ **extra space.**
+> Four shrinking boundaries (`top`, `bot`, `left`, `right`) in $O(R \cdot C)$ time.
 
 **DETAILED ANSWER**
 
@@ -3178,15 +3177,15 @@ def spiral_order(m: list[list[int]]) -> list[int]:
     return out
 ```
 
----
-
 <a id="b75-71"></a>
 
-#### B75.71 · ★★ · Set Matrix Zeroes (LC 73)
+#### B75.71 · ★★ · Set Matrix Zeroes (LC 73) — [LeetCode](https://leetcode.com/problems/set-matrix-zeroes/)
 
+> **Problem description:** Given an `m x n` integer matrix, if an element is `0`, set its entire row and column to `0` in place.
+>
 > **SHORT ANSWER**
 >
-> **Row `0` & Col `0` In-Place Bit-Flags + `col0Zero` Swept Bottom-Up in** $O(R \cdot C)$ **time and** $O(1)$ **space.**
+> Use row/column 0 as marker flags plus a `col0Zero` flag in $O(R \cdot C)$ time and $O(1)$ space.
 
 **DETAILED ANSWER**
 
@@ -3228,16 +3227,15 @@ def set_zeroes(m: list[list[int]]) -> None:
             m[r][0] = 0
 ```
 
----
-
 <a id="b75-72"></a>
 
-#### B75.72 · ★ · Number of 1 Bits (LC 191) & Counting Bits (LC 338)
+#### B75.72 · ★ · Number of 1 Bits (LC 191) & Counting Bits (LC 338) — [LC 191](https://leetcode.com/problems/number-of-1-bits/) · [LC 338](https://leetcode.com/problems/counting-bits/)
 
+> **Problem description:** Given a positive integer `n`, return the number of set bits in its binary representation (LC 191); for `n`, return an array `ans` of length `n + 1` where `ans[i]` is the number of `1`s in the binary representation of `i` (LC 338).
+>
 > **SHORT ANSWER**
 >
-> * **LC 191:** Brian Kernighan `n &= (n - 1)` ($O(k)$ set bits) or `Integer.bitCount(n)` CPU `POPCNT` intrinsic ($O(1)$).
-> * **LC 338:** 1D Bit-DP `dp[i] = dp[i >>> 1] + (i & 1)` in $O(N)$ time, $O(1)$ extra space.
+> Brian Kernighan `n &= (n - 1)` for LC 191 and `dp[i] = dp[i >>> 1] + (i & 1)` for LC 338.
 
 **DETAILED ANSWER**
 
@@ -3267,15 +3265,15 @@ def count_bits(n: int) -> list[int]:
     return dp
 ```
 
----
-
 <a id="b75-73"></a>
 
-#### B75.73 · ★ · Reverse Bits (LC 190)
+#### B75.73 · ★ · Reverse Bits (LC 190) — [LeetCode](https://leetcode.com/problems/reverse-bits/)
 
+> **Problem description:** Reverse bits of a given 32-bit unsigned integer.
+>
 > **SHORT ANSWER**
 >
-> **32-Step Shift-and-Mask (`res = (res << 1) | (n & 1); n >>>= 1;`) in** $O(1)$ **time and space** (or `Integer.reverse(n)` hardware/JIT intrinsic!).
+> Shift-and-mask loop over 32 bits using `>>> 1` in $O(1)$ time.
 
 **DETAILED ANSWER**
 
@@ -3300,15 +3298,15 @@ def reverse_bits(n: int) -> int:
     return res
 ```
 
----
-
 <a id="b75-74"></a>
 
-#### B75.74 · ★★ · Missing Number (LC 268)
+#### B75.74 · ★★ · Missing Number (LC 268) — [LeetCode](https://leetcode.com/problems/missing-number/)
 
+> **Problem description:** Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, return the only number in the range that is missing from the array.
+>
 > **SHORT ANSWER**
 >
-> **XOR Cancellation `0..n` against `nums[0..n-1]` in** $O(N)$ **time and** $O(1)$ **space — zero integer-overflow risk!**
+> XOR cancellation over indices and values in $O(N)$ time and $O(1)$ space (overflow-safe).
 
 **DETAILED ANSWER**
 
@@ -3327,15 +3325,15 @@ def missing_number(nums: list[int]) -> int:
     return n * (n + 1) // 2 - sum(nums)
 ```
 
----
-
 <a id="b75-75"></a>
 
-#### B75.75 · ★ · Sum of Two Integers Without `+` or `-` (LC 371)
+#### B75.75 · ★ · Sum of Two Integers (LC 371) — [LeetCode](https://leetcode.com/problems/sum-of-two-integers/)
 
+> **Problem description:** Given two integers `a` and `b`, return the sum of the two integers without using the operators `+` and `-`.
+>
 > **SHORT ANSWER**
 >
-> **Half-Adder Bitwise Carry Loop (`sum = a ^ b`, `carry = (a & b) << 1`) in** $O(1)$ **(`<= 32` steps) time and space!** (Remember the `0xFFFFFFFF` 32-bit mask in Python due to Python's infinite-precision `int`!).
+> Bitwise half-adder carry loop (`a ^ b`, `(a & b) << 1`) in $O(1)$ time.
 
 **DETAILED ANSWER**
 
