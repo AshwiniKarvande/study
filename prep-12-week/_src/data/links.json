@@ -1,0 +1,1242 @@
+{
+ "https://arxiv.org/abs/2610.06783": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://arxiv.org/abs/2610.06783"
+ },
+ "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/"
+ },
+ "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html"
+ },
+ "https://cp-algorithms.com/data_structures/stack_queue_modification.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://cp-algorithms.com/data_structures/stack_queue_modification.html"
+ },
+ "https://cses.fi/book/book.pdf": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://cses.fi/book/book.pdf"
+ },
+ "https://data.iana.org/time-zones/theory.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://data.iana.org/time-zones/theory.html"
+ },
+ "https://dev.java/learn/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://dev.java/learn/"
+ },
+ "https://dev.java/learn/concurrency/": {
+  "checked": "2026-12-23",
+  "code": 404,
+  "final": "https://dev.java/learn/concurrency/"
+ },
+ "https://dev.java/learn/language/oop/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://dev.java/learn/language/oop/"
+ },
+ "https://dev.java/learn/new-features/virtual-threads/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://dev.java/learn/new-features/virtual-threads/"
+ },
+ "https://developer.ibm.com/articles/j-jtp05236/": {
+  "checked": "2026-12-23",
+  "code": 404,
+  "final": "https://developer.ibm.com/articles/j-jtp05236/"
+ },
+ "https://docs.gradle.org/current/userguide/dependency_resolution.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.gradle.org/current/userguide/dependency_resolution.html"
+ },
+ "https://docs.gradle.org/current/userguide/userguide.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.gradle.org/current/userguide/userguide.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/core/java-collections-framework.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/core/java-collections-framework.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/core/serialization-filtering1.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/core/serialization-filtering1.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/index.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/index.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Character.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Character.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ClassLoader.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ClassLoader.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Comparable.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Comparable.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/StringBuilder.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/StringBuilder.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.State.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.State.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ThreadLocal.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ThreadLocal.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/package-summary.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/package-summary.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/reflect/Proxy.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/reflect/Proxy.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/charset/StandardCharsets.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/charset/StandardCharsets.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Files.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Files.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/text/Collator.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/text/Collator.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/ZonedDateTime.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/ZonedDateTime.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/AbstractCollection.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/AbstractCollection.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayDeque.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayDeque.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Arrays.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Arrays.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ConcurrentModificationException.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ConcurrentModificationException.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/EnumSet.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/EnumSet.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashSet.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashSet.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HexFormat.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HexFormat.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/IntSummaryStatistics.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/IntSummaryStatistics.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Iterator.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Iterator.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedHashMap.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedHashMap.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedList.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedList.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/NavigableMap.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/NavigableMap.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/PriorityQueue.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/PriorityQueue.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ServiceLoader.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ServiceLoader.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/BlockingQueue.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/BlockingQueue.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletionStage.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletionStage.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CopyOnWriteArrayList.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CopyOnWriteArrayList.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/DelayQueue.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/DelayQueue.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Executors.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Executors.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ForkJoinPool.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ForkJoinPool.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Phaser.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Phaser.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Semaphore.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Semaphore.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/package-summary.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/package-summary.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/StampedLock.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/StampedLock.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/package-summary.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/package-summary.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/regex/Pattern.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/regex/Pattern.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/api/java.management/java/lang/management/ThreadMXBean.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/api/java.management/java/lang/management/ThreadMXBean.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/gctuning/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/gctuning/"
+ },
+ "https://docs.oracle.com/en/java/javase/25/jfapi/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/jfapi/"
+ },
+ "https://docs.oracle.com/en/java/javase/25/language/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/language/"
+ },
+ "https://docs.oracle.com/en/java/javase/25/language/pattern-matching.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/language/pattern-matching.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/language/records.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/language/records.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/language/sealed-classes-and-interfaces.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/26/"
+ },
+ "https://docs.oracle.com/en/java/javase/25/language/text-blocks.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/language/text-blocks.html"
+ },
+ "https://docs.oracle.com/en/java/javase/25/troubleshoot/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/troubleshoot/"
+ },
+ "https://docs.oracle.com/en/java/javase/25/vm/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/vm/"
+ },
+ "https://docs.oracle.com/en/java/javase/25/vm/class-data-sharing.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/en/java/javase/25/vm/class-data-sharing.html"
+ },
+ "https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html"
+ },
+ "https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.5": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.5"
+ },
+ "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.2": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.2"
+ },
+ "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.27.2": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.27.2"
+ },
+ "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html"
+ },
+ "https://docs.oracle.com/javase/specs/jls/se25/html/jls-5.html#jls-5.1.7": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-5.html#jls-5.1.7"
+ },
+ "https://docs.oracle.com/javase/specs/jls/se25/html/jls-9.html#jls-9.4.1.3": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-9.html#jls-9.4.1.3"
+ },
+ "https://docs.oracle.com/javase/tutorial/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/"
+ },
+ "https://docs.oracle.com/javase/tutorial/collections/index.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/collections/index.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/collections/interfaces/map.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/collections/interfaces/map.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/collections/interfaces/order.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/collections/interfaces/order.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/collections/streams/parallelism.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/collections/streams/parallelism.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/datetime/index.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/datetime/index.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/datetime/iso/period.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/datetime/iso/period.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/datetime/iso/timezones.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/datetime/iso/timezones.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/essential/concurrency/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/essential/concurrency/"
+ },
+ "https://docs.oracle.com/javase/tutorial/essential/concurrency/deadlock.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/essential/concurrency/deadlock.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/essential/concurrency/forkjoin.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/essential/concurrency/forkjoin.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/essential/concurrency/imstrat.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/essential/concurrency/imstrat.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/essential/concurrency/interrupt.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/essential/concurrency/interrupt.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/essential/io/fileio.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/essential/io/fileio.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/java/IandI/override.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/java/IandI/override.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/java/annotations/index.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/java/annotations/index.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/java/generics/erasure.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/java/generics/erasure.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/java/generics/index.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/java/generics/index.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/java/generics/subtyping.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/java/generics/subtyping.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/java/javaOO/enum.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/java/javaOO/enum.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html"
+ },
+ "https://docs.oracle.com/javase/tutorial/reflect/index.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.oracle.com/javase/tutorial/reflect/index.html"
+ },
+ "https://docs.python.org/3/builtins/stdtypes.html#str.isalnum": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/builtins/stdtypes.html#str.isalnum"
+ },
+ "https://docs.python.org/3/builtins/time-complexity.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/builtins/time-complexity.html"
+ },
+ "https://docs.python.org/3/faq/design.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/faq/design.html"
+ },
+ "https://docs.python.org/3/faq/programming.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/faq/programming.html"
+ },
+ "https://docs.python.org/3/howto/sorting.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/howto/sorting.html"
+ },
+ "https://docs.python.org/3/library/bisect.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/library/bisect.html"
+ },
+ "https://docs.python.org/3/library/collections.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/library/collections.html"
+ },
+ "https://docs.python.org/3/library/collections.html#collections.Counter": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/library/collections.html#collections.Counter"
+ },
+ "https://docs.python.org/3/library/collections.html#collections.defaultdict": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/library/collections.html#collections.defaultdict"
+ },
+ "https://docs.python.org/3/library/collections.html#collections.deque": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/library/collections.html#collections.deque"
+ },
+ "https://docs.python.org/3/library/heapq.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/library/heapq.html"
+ },
+ "https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/builtins/stdtypes.html"
+ },
+ "https://docs.python.org/3/library/sys.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/library/sys.html"
+ },
+ "https://docs.python.org/3/reference/datamodel.html#object.__hash__": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/reference/datamodel.html#object.__hash__"
+ },
+ "https://docs.python.org/3/tutorial/datastructures.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.python.org/3/tutorial/datastructures.html"
+ },
+ "https://docs.spring.io/spring-boot/system-requirements.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.spring.io/spring-boot/system-requirements.html"
+ },
+ "https://docs.spring.io/spring-framework/reference/core/aop/proxying.html": {
+  "checked": "2026-12-23",
+  "code": 200,
+  "final": "https://docs.spring.io/spring-framework/reference/core/aop/proxying.html"
+ },
+ "https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html": {
+  "checked": "2026-12-23",
+  "code": 200,
+  "final": "https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html"
+ },
+ "https://docs.spring.io/spring-framework/reference/data-access/dao.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.spring.io/spring-framework/reference/data-access/dao.html"
+ },
+ "https://eclipse.dev/mat/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://eclipse.dev/mat/"
+ },
+ "https://en.wikipedia.org/wiki/3SUM": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://en.wikipedia.org/wiki/3SUM"
+ },
+ "https://en.wikipedia.org/wiki/Dutch_national_flag_problem": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://en.wikipedia.org/wiki/Dutch_national_flag_problem"
+ },
+ "https://en.wikipedia.org/wiki/Maximum_subarray_problem": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://en.wikipedia.org/wiki/Maximum_subarray_problem"
+ },
+ "https://en.wikipedia.org/wiki/Prefix_sum": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://en.wikipedia.org/wiki/Prefix_sum"
+ },
+ "https://gee.cs.oswego.edu/dl/html/j9mm.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://gee.cs.oswego.edu/dl/html/j9mm.html"
+ },
+ "https://github.com/async-profiler/async-profiler": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://github.com/async-profiler/async-profiler"
+ },
+ "https://github.com/ben-manes/caffeine/wiki/Efficiency": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://github.com/ben-manes/caffeine/wiki/Efficiency"
+ },
+ "https://github.com/openjdk/jcstress": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://github.com/openjdk/jcstress"
+ },
+ "https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/classes/java/util/HashMap.java": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/classes/java/util/HashMap.java"
+ },
+ "https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/classes/java/util/concurrent/atomic/Striped64.java": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/classes/java/util/concurrent/atomic/Striped64.java"
+ },
+ "https://github.com/openjdk/jmh": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://github.com/openjdk/jmh"
+ },
+ "https://github.com/python/cpython/blob/main/Objects/listsort.txt": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://github.com/python/cpython/blob/main/Objects/listsort.txt"
+ },
+ "https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide"
+ },
+ "https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://javadoc.io/doc/org.mockito/mockito-core/5.25.0/index.html"
+ },
+ "https://jcip.net/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://jcip.net/"
+ },
+ "https://junit.org/junit5/docs/current/user-guide/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://docs.junit.org/6.1.3/overview.html"
+ },
+ "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+ },
+ "https://leetcode.com/problems/3sum/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/3sum/"
+ },
+ "https://leetcode.com/problems/container-with-most-water/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/container-with-most-water/"
+ },
+ "https://leetcode.com/problems/fruit-into-baskets/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/fruit-into-baskets/"
+ },
+ "https://leetcode.com/problems/group-anagrams/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/group-anagrams/"
+ },
+ "https://leetcode.com/problems/longest-consecutive-sequence/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/longest-consecutive-sequence/"
+ },
+ "https://leetcode.com/problems/longest-substring-without-repeating-characters/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+ },
+ "https://leetcode.com/problems/maximum-subarray/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/maximum-subarray/"
+ },
+ "https://leetcode.com/problems/merge-sorted-array/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/merge-sorted-array/"
+ },
+ "https://leetcode.com/problems/minimum-window-substring/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/minimum-window-substring/"
+ },
+ "https://leetcode.com/problems/move-zeroes/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/move-zeroes/"
+ },
+ "https://leetcode.com/problems/product-of-array-except-self/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/product-of-array-except-self/"
+ },
+ "https://leetcode.com/problems/rotate-array/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/rotate-array/"
+ },
+ "https://leetcode.com/problems/sliding-window-maximum/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/sliding-window-maximum/"
+ },
+ "https://leetcode.com/problems/sort-colors/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/sort-colors/"
+ },
+ "https://leetcode.com/problems/spiral-matrix/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/spiral-matrix/"
+ },
+ "https://leetcode.com/problems/subarray-sum-equals-k/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/subarray-sum-equals-k/"
+ },
+ "https://leetcode.com/problems/trapping-rain-water/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/trapping-rain-water/"
+ },
+ "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+ },
+ "https://leetcode.com/problems/two-sum/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/two-sum/"
+ },
+ "https://leetcode.com/problems/valid-palindrome/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://leetcode.com/problems/valid-palindrome/"
+ },
+ "https://martinfowler.com/articles/mocksArentStubs.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://martinfowler.com/articles/mocksArentStubs.html"
+ },
+ "https://maven.apache.org/guides/getting-started/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://maven.apache.org/guides/getting-started/"
+ },
+ "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html"
+ },
+ "https://mywiki.wooledge.org/BashFAQ": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://mywiki.wooledge.org/BashFAQ"
+ },
+ "https://mywiki.wooledge.org/BashFAQ/001": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://mywiki.wooledge.org/BashFAQ/001"
+ },
+ "https://mywiki.wooledge.org/BashFAQ/035": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://mywiki.wooledge.org/BashFAQ/035"
+ },
+ "https://mywiki.wooledge.org/BashFAQ/105": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://mywiki.wooledge.org/BashFAQ/105"
+ },
+ "https://mywiki.wooledge.org/BashPitfalls": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://mywiki.wooledge.org/BashPitfalls"
+ },
+ "https://mywiki.wooledge.org/Quotes": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://mywiki.wooledge.org/Quotes"
+ },
+ "https://mywiki.wooledge.org/SignalTrap": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://mywiki.wooledge.org/SignalTrap"
+ },
+ "https://openjdk.org/jeps/197": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/197"
+ },
+ "https://openjdk.org/jeps/261": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/261"
+ },
+ "https://openjdk.org/jeps/280": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/280"
+ },
+ "https://openjdk.org/jeps/400": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/400"
+ },
+ "https://openjdk.org/jeps/403": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/403"
+ },
+ "https://openjdk.org/jeps/431": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/431"
+ },
+ "https://openjdk.org/jeps/439": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/439"
+ },
+ "https://openjdk.org/jeps/441": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/441"
+ },
+ "https://openjdk.org/jeps/444": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/444"
+ },
+ "https://openjdk.org/jeps/485": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/485"
+ },
+ "https://openjdk.org/jeps/491": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/491"
+ },
+ "https://openjdk.org/jeps/505": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/505"
+ },
+ "https://openjdk.org/jeps/506": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/506"
+ },
+ "https://openjdk.org/jeps/512": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/512"
+ },
+ "https://openjdk.org/jeps/513": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/513"
+ },
+ "https://openjdk.org/jeps/514": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/514"
+ },
+ "https://openjdk.org/jeps/517": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/517"
+ },
+ "https://openjdk.org/jeps/519": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/519"
+ },
+ "https://openjdk.org/jeps/523": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/523"
+ },
+ "https://openjdk.org/jeps/534": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/jeps/534"
+ },
+ "https://openjdk.org/projects/jdk/21/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/projects/jdk/21/"
+ },
+ "https://openjdk.org/projects/jdk/25/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/projects/jdk/25/"
+ },
+ "https://openjdk.org/projects/jdk/27/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://openjdk.org/projects/jdk/27/"
+ },
+ "https://peps.python.org/pep-0008/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://peps.python.org/pep-0008/"
+ },
+ "https://pitest.org/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://pitest.org/"
+ },
+ "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html"
+ },
+ "https://sap.github.io/SapMachine/jfrevents/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://sap.github.io/SapMachine/jfrevents/"
+ },
+ "https://shipilev.net/blog/2014/jmm-pragmatics/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://shipilev.net/blog/2014/jmm-pragmatics/"
+ },
+ "https://support.microsoft.com/en-us/office/import-or-export-text-txt-or-csv-files-5250ac4c-663c-47ce-937b-339e391393ba": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files"
+ },
+ "https://testng.org/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://testng.org/"
+ },
+ "https://usaco.guide/gold/sliding-window": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://usaco.guide/gold/sliding-window"
+ },
+ "https://usaco.guide/silver/prefix-sums": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://usaco.guide/silver/prefix-sums"
+ },
+ "https://usaco.guide/silver/two-pointers": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://usaco.guide/silver/two-pointers"
+ },
+ "https://www.gnu.org/software/bash/manual/bash.html": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.gnu.org/software/bash/manual/bash.html"
+ },
+ "https://www.gnu.org/software/bash/manual/bash.html#Arrays": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.gnu.org/software/bash/manual/bash.html#Arrays"
+ },
+ "https://www.gnu.org/software/bash/manual/bash.html#Bourne-Shell-Builtins": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.gnu.org/software/bash/manual/bash.html#Bourne-Shell-Builtins"
+ },
+ "https://www.gnu.org/software/bash/manual/bash.html#Conditional-Constructs": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.gnu.org/software/bash/manual/bash.html#Conditional-Constructs"
+ },
+ "https://www.gnu.org/software/bash/manual/bash.html#Exit-Status": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.gnu.org/software/bash/manual/bash.html#Exit-Status"
+ },
+ "https://www.gnu.org/software/bash/manual/bash.html#Redirections": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.gnu.org/software/bash/manual/bash.html#Redirections"
+ },
+ "https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion"
+ },
+ "https://www.gnu.org/software/bash/manual/bash.html#Shell-Scripts": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Scripts"
+ },
+ "https://www.gnu.org/software/bash/manual/bash.html#Special-Parameters": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.gnu.org/software/bash/manual/bash.html#Special-Parameters"
+ },
+ "https://www.gnu.org/software/bash/manual/bash.html#The-Set-Builtin": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.gnu.org/software/bash/manual/bash.html#The-Set-Builtin"
+ },
+ "https://www.gnu.org/software/bash/manual/bash.html#index-getopts": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.gnu.org/software/bash/manual/bash.html#index-getopts"
+ },
+ "https://www.gnu.org/software/bash/manual/bash.html#index-trap": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.gnu.org/software/bash/manual/bash.html#index-trap"
+ },
+ "https://www.jacoco.org/jacoco/trunk/doc/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.jacoco.org/jacoco/trunk/doc/"
+ },
+ "https://www.rfc-editor.org/rfc/rfc4180": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.rfc-editor.org/info/rfc4180/"
+ },
+ "https://www.shellcheck.net/wiki/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.shellcheck.net/wiki/"
+ },
+ "https://www.shellcheck.net/wiki/SC2086": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.shellcheck.net/wiki/SC2086"
+ },
+ "https://www.techinterviewhandbook.org/algorithms/array/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.techinterviewhandbook.org/algorithms/array/"
+ },
+ "https://www.techinterviewhandbook.org/algorithms/matrix/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.techinterviewhandbook.org/algorithms/matrix/"
+ },
+ "https://www.techinterviewhandbook.org/coding-interview/": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.techinterviewhandbook.org/coding-interview-prep/"
+ },
+ "https://www.youtube.com/watch?v=lJ8ydIuPFeU": {
+  "checked": "2026-12-24",
+  "code": 200,
+  "final": "https://www.youtube.com/watch?v=lJ8ydIuPFeU"
+ }
+}

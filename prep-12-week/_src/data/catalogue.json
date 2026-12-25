@@ -1,0 +1,233 @@
+{
+  "rating_legend": {
+    "3": {"stars": "★★★", "label": "Must have", "depth": "Asked in most senior interviews, or the base for everything else. Prepare in depth: understand the detailed answer, be able to code or draw it, and say the short answer aloud without notes."},
+    "2": {"stars": "★★", "label": "Should have", "depth": "Asked often, or a likely follow-up. Know the short answer cold and the main trade-offs; skim the detailed answer."},
+    "1": {"stars": "★", "label": "Good to have", "depth": "A differentiator or an occasional deep dive. Read once and remember the short answer; go deeper only if the job posting or your résumé points there."}
+  },
+  "volumes": [
+    {
+      "id": "V01", "slug": "java", "title": "Java", "subtitle": "Language, collections, concurrency, JVM and modern Java",
+      "hours": 16, "technical": true,
+      "topics": [
+        {"id": "JV1", "title": "Language core and OOP traps", "rating": 3, "min_q": 12, "kind": "qa",
+         "scope": "equals/hashCode contract and mutable keys; immutability and defensive copies; String pool and StringBuilder; pass-by-value; initialisation order; interface vs abstract class and default methods; composition vs inheritance; generics (erasure, wildcards, PECS); exceptions (checked vs unchecked, try-with-resources, finally traps); enums; inner and anonymous classes; boxing and the Integer cache; final and effectively final; overloading vs overriding"},
+        {"id": "JV2", "title": "Collections and streams", "rating": 3, "min_q": 12, "kind": "qa",
+         "scope": "ArrayList vs LinkedList; HashMap internals (resize, treeification); LinkedHashMap as an LRU; TreeMap, EnumMap; fail-fast iterators; ConcurrentHashMap and CopyOnWriteArrayList; Comparable vs Comparator; immutable collections; stream pipelines, collectors (groupingBy, toMap), flatMap, parallel-stream pitfalls; Optional do's and don'ts"},
+        {"id": "JV3", "title": "Concurrency", "rating": 3, "min_q": 18, "kind": "qa",
+         "scope": "Java Memory Model and happens-before; volatile, synchronized, ReentrantLock, StampedLock; atomics and CAS; thread pools (sizing, queues, rejection); CompletableFuture; latches, barriers, semaphores; ThreadLocal; deadlock diagnosis; safe publication; interrupts; virtual threads, pinning, structured concurrency"},
+        {"id": "JV4", "title": "JVM and performance", "rating": 3, "min_q": 12, "kind": "qa",
+         "scope": "heap, metaspace, stacks; GC (G1, ZGC, Shenandoah), tuning and logs; JIT and warm-up; class loading; memory-leak hunting (heap dump, MAT); JFR, async-profiler, thread dumps; OOM types; container flags (MaxRAMPercentage); CDS and native image; JMH pitfalls"},
+        {"id": "JV5", "title": "Java 17 to 25", "rating": 3, "min_q": 8, "kind": "qa",
+         "scope": "records; sealed types; pattern matching (instanceof, switch, record patterns); text blocks; var; virtual threads; sequenced collections; stream gatherers; scoped values; what each LTS added since Java 8 and why; migrating from 8 or 11"},
+        {"id": "JV6", "title": "I/O, time, reflection and serialisation", "rating": 2, "min_q": 6, "kind": "qa",
+         "scope": "NIO.2; charsets; java.time (Instant vs LocalDateTime vs ZonedDateTime, DST); BigDecimal for money; reflection, annotations, dynamic proxies; deserialisation risks; ServiceLoader and modules"},
+        {"id": "JV7", "title": "Build and test tooling", "rating": 2, "min_q": 5, "kind": "qa",
+         "scope": "Maven vs Gradle (scopes, BOMs, multi-module, version conflicts); reproducible builds; JUnit 5 vs TestNG; Mockito pitfalls; AssertJ; Checkstyle, Spotless, SonarQube"},
+        {"id": "JV8", "title": "Java coding katas", "rating": 1, "min_q": 28, "kind": "problems",
+         "scope": "30 short exercises that build Java API fluency: collectors, time, BigDecimal, concurrency utilities, generics, design helpers; every solution is compiled and run"}
+      ],
+      "quiz": {"id": "JVQ", "title": "Self-check quiz", "rating": 2, "min_q": 20}
+    },
+    {
+      "id": "V02", "slug": "spring", "title": "Spring and Spring Boot", "subtitle": "Core, Boot, web, transactions, data and testing",
+      "hours": 12, "technical": true,
+      "topics": [
+        {"id": "SP1", "title": "Core and AOP", "rating": 3},
+        {"id": "SP2", "title": "Spring Boot", "rating": 3},
+        {"id": "SP3", "title": "Web", "rating": 3},
+        {"id": "SP4", "title": "Transactions and Spring Data", "rating": 3},
+        {"id": "SP5", "title": "Testing", "rating": 3},
+        {"id": "SP6", "title": "Resilience and Spring Cloud", "rating": 2},
+        {"id": "SP7", "title": "Scheduling and batch", "rating": 2},
+        {"id": "SP8", "title": "Caching and messaging", "rating": 1}
+      ],
+      "quiz": {"id": "SPQ", "title": "Self-check quiz", "rating": 2}
+    },
+    {
+      "id": "V03", "slug": "hibernate-jpa", "title": "Hibernate and JPA", "subtitle": "Persistence context, mappings, performance and locking",
+      "hours": 8, "technical": true,
+      "topics": [
+        {"id": "HB1", "title": "Persistence context and lifecycle", "rating": 3},
+        {"id": "HB2", "title": "Mappings and keys", "rating": 3},
+        {"id": "HB3", "title": "Performance", "rating": 3},
+        {"id": "HB4", "title": "Locking and concurrency", "rating": 3},
+        {"id": "HB5", "title": "Envers, soft delete and multi-tenancy", "rating": 2},
+        {"id": "HB6", "title": "Beyond Hibernate", "rating": 1}
+      ],
+      "quiz": {"id": "HBQ", "title": "Self-check quiz", "rating": 2}
+    },
+    {
+      "id": "V04", "slug": "sql", "title": "SQL and databases", "subtitle": "Queries, indexes, transactions, schema design and practice problems",
+      "hours": 12, "technical": true,
+      "topics": [
+        {"id": "SQ1", "title": "Core SQL", "rating": 3},
+        {"id": "SQ2", "title": "Advanced SQL", "rating": 3},
+        {"id": "SQ3", "title": "Indexes and query plans", "rating": 3},
+        {"id": "SQ4", "title": "Transactions and isolation", "rating": 3},
+        {"id": "SQ5", "title": "Schema design and migrations", "rating": 3},
+        {"id": "SQ6", "title": "Fifty practice problems", "rating": 3},
+        {"id": "SQ7", "title": "NoSQL and caches", "rating": 2},
+        {"id": "SQ8", "title": "PostgreSQL vs Oracle", "rating": 1}
+      ],
+      "quiz": {"id": "SQQ", "title": "Self-check quiz", "rating": 2}
+    },
+    {
+      "id": "V05", "slug": "rest-openapi", "title": "REST and OpenAPI / Swagger", "subtitle": "API design, the OpenAPI specification and contract tooling",
+      "hours": 9, "technical": true,
+      "topics": [
+        {"id": "RE1", "title": "REST fundamentals", "rating": 3},
+        {"id": "RE2", "title": "API design", "rating": 3},
+        {"id": "RE3", "title": "OpenAPI and Swagger", "rating": 3},
+        {"id": "RE4", "title": "Contract-first and tooling", "rating": 2},
+        {"id": "RE5", "title": "API styles compared", "rating": 2},
+        {"id": "RE6", "title": "HTTP and TLS deep dive", "rating": 1}
+      ],
+      "quiz": {"id": "REQ", "title": "Self-check quiz", "rating": 2}
+    },
+    {
+      "id": "V06", "slug": "security", "title": "Security", "subtitle": "OWASP, authentication and authorisation, cryptography and PKI, supply chain, privacy",
+      "hours": 11, "technical": true,
+      "topics": [
+        {"id": "SC1", "title": "OWASP Top 10 and API Top 10", "rating": 3},
+        {"id": "SC2", "title": "Authentication and authorisation", "rating": 3},
+        {"id": "SC3", "title": "Spring Security in practice", "rating": 3},
+        {"id": "SC4", "title": "Cryptography and PKI", "rating": 3},
+        {"id": "SC5", "title": "Secure SDLC and supply chain", "rating": 2},
+        {"id": "SC6", "title": "Privacy and EU rules", "rating": 2},
+        {"id": "SC7", "title": "Security in practice", "rating": 1}
+      ],
+      "quiz": {"id": "SCQ", "title": "Self-check quiz", "rating": 2}
+    },
+    {
+      "id": "V07", "slug": "design-architecture", "title": "Software engineering: design and architecture", "subtitle": "Principles, patterns, architecture styles, DDD and testing",
+      "hours": 9, "technical": true,
+      "topics": [
+        {"id": "SE1", "title": "Principles and clean code", "rating": 3},
+        {"id": "SE2", "title": "Design patterns and low-level design", "rating": 3},
+        {"id": "SE3", "title": "Architecture styles and DDD", "rating": 3},
+        {"id": "SE6", "title": "Testing and quality", "rating": 3},
+        {"id": "SE10", "title": "Staff-level engineering", "rating": 2},
+        {"id": "SE11", "title": "Agile and delivery metrics", "rating": 1}
+      ],
+      "quiz": {"id": "DAQ", "title": "Self-check quiz", "rating": 2}
+    },
+    {
+      "id": "V08", "slug": "distributed-platform", "title": "Distributed systems and platform", "subtitle": "Distributed systems, Kafka, CI/CD, Kubernetes and observability",
+      "hours": 11, "technical": true,
+      "topics": [
+        {"id": "SE4", "title": "Distributed systems", "rating": 3},
+        {"id": "SE5", "title": "Kafka and messaging", "rating": 3},
+        {"id": "SE7", "title": "CI/CD, containers and Kubernetes", "rating": 3},
+        {"id": "SE8", "title": "Observability and operations", "rating": 3},
+        {"id": "SE12", "title": "Cloud service maps", "rating": 1}
+      ],
+      "quiz": {"id": "DPQ", "title": "Self-check quiz", "rating": 2}
+    },
+    {
+      "id": "V09", "slug": "system-design", "title": "System design workbook", "subtitle": "A 45-minute framework and twelve worked designs",
+      "hours": 9, "technical": true,
+      "topics": [
+        {"id": "SE9", "title": "System design workbook", "rating": 3}
+      ]
+    },
+    {
+      "id": "V10", "slug": "ai-agents", "title": "AI and agents", "subtitle": "LLM fundamentals, RAG, agents, MCP, evals, security and AI-assisted engineering",
+      "hours": 14, "technical": true,
+      "topics": [
+        {"id": "AI1", "title": "LLM fundamentals", "rating": 3},
+        {"id": "AI2", "title": "Prompt and context engineering", "rating": 2},
+        {"id": "AI3", "title": "RAG", "rating": 3},
+        {"id": "AI4", "title": "Tools and agents", "rating": 3},
+        {"id": "AI5", "title": "MCP, A2A and frameworks", "rating": 3},
+        {"id": "AI6", "title": "Evals and observability", "rating": 2},
+        {"id": "AI7", "title": "AI security and governance", "rating": 3},
+        {"id": "AI8", "title": "AI-assisted engineering", "rating": 3},
+        {"id": "AI9", "title": "ML and model-serving basics", "rating": 1},
+        {"id": "AI10", "title": "AI system-design cases", "rating": 2},
+        {"id": "AI11", "title": "Three mini-projects", "rating": 1}
+      ],
+      "quiz": {"id": "AIQ", "title": "Self-check quiz", "rating": 2}
+    },
+    {
+      "id": "V11", "slug": "python", "title": "Python, beginner to intermediate", "subtitle": "For a Java developer: language, idioms, tooling, web and AI",
+      "hours": 14, "technical": true,
+      "topics": [
+        {"id": "PY1", "title": "Syntax and data model for a Java developer", "rating": 3},
+        {"id": "PY2", "title": "Data structures and idioms", "rating": 3},
+        {"id": "PY3", "title": "OOP and typing", "rating": 3},
+        {"id": "PY4", "title": "Generators, decorators, context managers and I/O", "rating": 3},
+        {"id": "PY5", "title": "Concurrency and performance", "rating": 2},
+        {"id": "PY6", "title": "Testing and tooling", "rating": 2},
+        {"id": "PY7", "title": "Web and data", "rating": 2},
+        {"id": "PY8", "title": "Python for AI", "rating": 2},
+        {"id": "PY9", "title": "Java to Python cheat sheet", "rating": 3},
+        {"id": "PY10", "title": "Forty-five exercises", "rating": 3},
+        {"id": "PY11", "title": "Extras", "rating": 1}
+      ],
+      "quiz": {"id": "PYQ", "title": "Self-check quiz", "rating": 2}
+    },
+    {
+      "id": "V12", "slug": "behavioural", "title": "Behavioural and career", "subtitle": "Story bank, question families, staff-level signals, pitch and Dutch workplace culture",
+      "hours": 7, "technical": false,
+      "topics": [
+        {"id": "BH1", "title": "Story bank", "rating": 3},
+        {"id": "BH2", "title": "Question families", "rating": 3},
+        {"id": "BH3", "title": "Staff-level signals", "rating": 3},
+        {"id": "BH4", "title": "Pitch and logistics", "rating": 3},
+        {"id": "BH5", "title": "Dutch workplace culture", "rating": 2},
+        {"id": "BH6", "title": "English-delivery drills", "rating": 1}
+      ]
+    },
+    {
+      "id": "V13", "slug": "algorithms", "title": "Algorithms and coding-round preparation", "subtitle": "Patterns, worked problems, timed simulations and a round playbook",
+      "hours": 30, "technical": true,
+      "topics": [
+        {"id": "AL1", "title": "Complexity and collection costs", "rating": 3, "min_q": 6, "kind": "qa",
+         "scope": "Big-O and amortised analysis; estimating the target complexity from constraints; cost tables for ArrayList, HashMap, TreeMap, PriorityQueue, ArrayDeque and Python list, dict, set, deque, heapq; sorting algorithms and what the JDK and Python use (dual-pivot quicksort, TimSort); stable sort; hash collisions and worst case"},
+        {"id": "AL2", "title": "Arrays, strings, hashing and prefix sums", "rating": 3, "min_q": 8, "kind": "problems",
+         "scope": "two-sum family; anagram grouping; subarray sum equals K; product except self; longest consecutive sequence; rotate, move zeroes, remove duplicates; matrix spiral and rotate; Kadane; Dutch flag"},
+        {"id": "AL3", "title": "Two pointers and sliding window", "rating": 3, "min_q": 7, "kind": "problems",
+         "scope": "3Sum; container with most water; longest substring without repeats; minimum window substring; sliding-window maximum (deque); at most K distinct; merging sorted arrays"},
+        {"id": "AL4", "title": "Stacks, queues and monotonic stack", "rating": 3},
+        {"id": "AL5", "title": "Binary search, including search on the answer", "rating": 3},
+        {"id": "AL6", "title": "Linked lists and LRU", "rating": 3},
+        {"id": "AL7", "title": "Trees, BST and trie", "rating": 3},
+        {"id": "AL8", "title": "Heaps and top-K", "rating": 3},
+        {"id": "AL9", "title": "Graphs", "rating": 3},
+        {"id": "AL10", "title": "Recursion and backtracking", "rating": 2},
+        {"id": "AL11", "title": "Dynamic programming", "rating": 2},
+        {"id": "AL12", "title": "Greedy and intervals", "rating": 2},
+        {"id": "AL13", "title": "Concurrency problems", "rating": 3},
+        {"id": "AL14", "title": "Practical tasks (Booking and Adyen style)", "rating": 3},
+        {"id": "AL15", "title": "Round playbook and toolkit", "rating": 3, "min_q": 6, "kind": "qa",
+         "scope": "clarify, examples, brute force, bottleneck, optimise, code, dry run, complexity; thinking aloud; handling hints; time boxing; when stuck; testing your own code; Java toolkit sheet; Python toolkit sheet; common-bug checklist (overflow in mid, off-by-one, aliasing, comparator subtraction, Integer ==, recursion limits); online-assessment tactics; live-round etiquette"},
+        {"id": "AL16", "title": "Timed simulations", "rating": 3},
+        {"id": "AL17", "title": "Bit tricks and math", "rating": 1},
+        {"id": "AL18", "title": "Advanced structures", "rating": 1}
+      ]
+    },
+    {
+      "id": "V14", "slug": "shell", "title": "Shell scripting and Linux", "subtitle": "Bash, text processing, processes, practical scripts and troubleshooting",
+      "hours": 8, "technical": true,
+      "topics": [
+        {"id": "SH1", "title": "Bash fundamentals", "rating": 2, "min_q": 12, "kind": "qa",
+         "scope": "shebang and env bash; quoting rules; parameter expansion; arithmetic; [ ] vs [[ ]]; loops; functions; exit codes; set -euo pipefail and its gotchas; IFS and word splitting; globbing; arrays and associative arrays; here-docs and process substitution; subshell vs source; trap; argument parsing (getopts, shift, $@ vs $*); while read pitfalls; set -x debugging; printf vs echo"},
+        {"id": "SH2", "title": "Text-processing toolkit", "rating": 3},
+        {"id": "SH3", "title": "Files, redirects, processes, signals and cron", "rating": 2},
+        {"id": "SH4", "title": "Thirty practical scripts", "rating": 2},
+        {"id": "SH5", "title": "Safe and portable scripting", "rating": 2},
+        {"id": "SH6", "title": "Linux troubleshooting playbook", "rating": 2},
+        {"id": "SH7", "title": "Bash vs Python", "rating": 1},
+        {"id": "SH8", "title": "Shell in CI and containers", "rating": 1}
+      ]
+    },
+    {"id": "X1", "slug": "resume-deep-dive", "title": "Résumé deep-dive", "subtitle": "Probing questions on every technology your résumés name", "hours": 5, "technical": false,
+     "topics": [{"id": "X1", "title": "Résumé deep-dive", "rating": 3}]},
+    {"id": "X3", "slug": "mock-kit", "title": "Mock-interview kit", "subtitle": "Eight rounds with timing, rubrics and scorecards", "hours": 0, "technical": false,
+     "topics": [{"id": "X3", "title": "Mock-interview kit", "rating": 3}]},
+    {"id": "X4", "slug": "os-networking", "title": "OS and networking fundamentals", "subtitle": "Processes, memory, I/O, TCP, DNS, TLS", "hours": 0, "technical": true,
+     "topics": [{"id": "X4", "title": "OS and networking fundamentals", "rating": 1}]},
+    {"id": "X5", "slug": "company-dossiers", "title": "Company dossiers", "subtitle": "Product, stack, process and questions to ask", "hours": 0, "technical": false,
+     "topics": [{"id": "X5", "title": "Company dossiers", "rating": 1}]}
+  ]
+}
